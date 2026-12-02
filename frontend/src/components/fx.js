@@ -2,6 +2,30 @@ import { useRef } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 
+/* ── Scroll reveal: one timing for every section ─────────────────
+   Fires once, when the element is 80px inside the viewport, and never
+   replays on scroll-back. Fade + 10px rise, 350ms strong ease-out.
+   (Reduced motion: MotionConfig in App.js drops the rise, keeps the fade.) */
+export const EASE_OUT = [0.23, 1, 0.32, 1];
+export const REVEAL_IN_VIEW = { triggerOnce: true, rootMargin: '-80px' };
+const REVEAL_Y = 10;
+const REVEAL_DURATION = 0.35;
+
+// For children of a section that is observed with useInView(REVEAL_IN_VIEW)
+export const revealMotion = (inView, delay = 0) => ({
+  initial: { opacity: 0, y: REVEAL_Y },
+  animate: inView ? { opacity: 1, y: 0 } : {},
+  transition: { duration: REVEAL_DURATION, ease: EASE_OUT, delay },
+});
+
+// For an element that observes itself (whileInView)
+export const revealOnView = (delay = 0) => ({
+  initial: { opacity: 0, y: REVEAL_Y },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: '-80px' },
+  transition: { duration: REVEAL_DURATION, ease: EASE_OUT, delay },
+});
+
 export const isTouchDevice = () =>
   typeof window !== 'undefined' && window.matchMedia('(hover: none), (pointer: coarse)').matches;
 
@@ -10,7 +34,7 @@ const SECTION_TOTAL = '08';
 
 export const SectionTag = ({ children, className = '' }) => {
   // Draws itself in once, the first time it scrolls into view
-  const [ref, shown] = useInView({ triggerOnce: true, rootMargin: '0px 0px -60px 0px' });
+  const [ref, shown] = useInView(REVEAL_IN_VIEW);
   const [, index, label] = String(children).match(/^\s*(\d+)\s*\/\/\s*(.+)$/) || [null, null, String(children)];
 
   return (
@@ -38,7 +62,7 @@ export const RevealWords = ({ text, className = '', delay = 0, inView = true, st
             className="inline-block"
             initial={{ y: '110%' }}
             animate={inView ? { y: 0 } : { y: '110%' }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: delay + i * stagger }}
+            transition={{ duration: 0.45, ease: EASE_OUT, delay: delay + i * stagger }}
           >
             {word}
             {i < words.length - 1 ? ' ' : ''}
@@ -55,11 +79,7 @@ export const SectionHeader = ({ tag, start, accent, subtitle, inView, align = 'c
   // Headers are always centred on mobile; `left` only applies from lg up.
   return (
     <div className={`text-center mx-auto ${centered ? '' : 'lg:text-left lg:mx-0'} max-w-3xl ${className}`}>
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={inView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.5 }}
-      >
+      <motion.div {...revealMotion(inView)}>
         <SectionTag>{tag}</SectionTag>
       </motion.div>
       <h2 className="text-headline font-bold mt-5" data-testid={testId}>
@@ -73,9 +93,7 @@ export const SectionHeader = ({ tag, start, accent, subtitle, inView, align = 'c
       </h2>
       {subtitle && (
         <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.35 }}
+          {...revealMotion(inView, 0.2)}
           className={`text-fg-2 mt-5 text-lg mx-auto ${centered ? 'max-w-2xl' : 'max-w-xl lg:mx-0'}`}
         >
           {subtitle}

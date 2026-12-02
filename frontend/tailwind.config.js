@@ -1,6 +1,9 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
     darkMode: ["class"],
+    // Every hover:/group-hover: utility only applies under
+    // @media (hover: hover) and (pointer: fine) — no sticky hovers on touch.
+    future: { hoverOnlyWhenSupported: true },
     content: [
     "./src/**/*.{js,jsx,ts,tsx}",
     "./public/index.html"

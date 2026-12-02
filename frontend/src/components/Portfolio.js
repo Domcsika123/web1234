@@ -144,7 +144,7 @@ export const Portfolio = () => {
                 <img
                   src={project.image}
                   alt={project.category}
-                  className={`w-full h-full object-cover transition-all duration-500 group-hover:scale-110 group-hover:grayscale-0 ${isMobile && activeIndex === index ? 'scale-110 grayscale-0' : 'grayscale'}`}
+                  className={`w-full h-full object-cover transition-[transform,filter] duration-500 group-hover:scale-110 group-hover:grayscale-0 ${isMobile && activeIndex === index ? 'scale-110 grayscale-0' : 'grayscale'}`}
                 />
                 <div className={`absolute inset-0 bg-gradient-to-t from-canvas/90 to-transparent flex items-end p-4 transition-opacity duration-500 group-hover:opacity-100 ${isMobile && activeIndex === index ? 'opacity-100' : 'opacity-0'}`}>
                   <span className="text-tone font-mono text-sm bg-canvas/80 px-3 py-1 rounded-full">
@@ -182,7 +182,7 @@ export const Portfolio = () => {
           {projects.map((_, index) => (
             <div
               key={index}
-              className={`rounded-full transition-all duration-300 ${activeIndex === index
+              className={`rounded-full transition-[width,background-color] duration-300 ${activeIndex === index
                   ? 'w-4 h-2 bg-tone'
                   : 'w-2 h-2 bg-fg/20'
                 }`}

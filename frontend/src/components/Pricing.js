@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { ArrowRight, Check, X } from 'lucide-react';
-import { SectionHeader } from './fx';
+import { REVEAL_IN_VIEW, SectionHeader, revealMotion } from './fx';
 
 const scrollToContact = () => {
   const el = document.querySelector('#contact');
@@ -10,9 +10,7 @@ const scrollToContact = () => {
 
 const PlanCard = ({ plan, content, index, inView }) => (
   <motion.article
-    initial={{ opacity: 0, y: 24 }}
-    animate={inView ? { opacity: 1, y: 0 } : {}}
-    transition={{ duration: 0.6, delay: 0.15 + index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+    {...revealMotion(inView, 0.15 + index * 0.06)}
     className={`relative flex flex-col rounded-2xl bg-surface p-7 lg:p-8 ${
       plan.featured
         ? 'border-2 border-accent shadow-xl shadow-primary/10 lg:-my-4 lg:py-12'
@@ -77,7 +75,7 @@ const PlanCard = ({ plan, content, index, inView }) => (
 );
 
 export const Pricing = ({ content }) => {
-  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
+  const [ref, inView] = useInView(REVEAL_IN_VIEW);
 
   return (
     <section
@@ -103,9 +101,7 @@ export const Pricing = ({ content }) => {
         </div>
 
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.6, delay: 0.6 }}
+          {...revealMotion(inView, 0.35)}
           className="mt-14 lg:mt-16 text-center"
         >
           <p className="text-fg-2">

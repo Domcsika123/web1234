@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { AuraCodeLockup } from './AuraCodeLogo';
 import { LegalModal } from './LegalModal';
 
@@ -17,14 +17,13 @@ export const Footer = ({ content }) => {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           {/* Brand Column */}
           <div className="lg:col-span-2">
-            <motion.button
+            <button
               onClick={scrollToTop}
               className="flex items-center gap-3 mb-6"
-              whileHover={{ scale: 1.05 }}
               data-testid="footer-logo"
             >
               <AuraCodeLockup className="h-12 w-auto" />
-            </motion.button>
+            </button>
 
             <p className="text-fg-2 leading-relaxed max-w-md mb-6">
               {content.description}
@@ -49,13 +48,13 @@ export const Footer = ({ content }) => {
               <ul className="space-y-3">
                 {column.links.map((link, linkIndex) => (
                   <li key={linkIndex}>
-                    <a
-                      href={link.href}
+                    <Link
+                      to={link.href}
                       className="text-fg-2 hover:text-link transition-colors text-sm"
                       data-testid={`footer-link-${columnIndex}-${linkIndex}`}
                     >
                       {link.name}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>

@@ -124,10 +124,52 @@
   z-index: -1;
 }
 
-.spotlight-card:hover::before,
-.spotlight-card:hover::after {
-  opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card:hover::before,
+  .spotlight-card:hover::after {
+    opacity: 1;
+  }
 }
+
+/* ── Hero entrance ──
+   Word-by-word, then subtitle and CTAs (delays set inline as --hero-delay).
+   Starts when <html data-hero="go"> is set by the preloader (curtain lift) or
+   immediately when there is no preloader. fill-mode: backwards, so once the
+   animation ends it no longer owns transform (button :active scale still works).
+   Opacity 0 elements stay clickable: nothing here touches pointer-events. */
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+@keyframes hero-in-visual {
+  from { opacity: 0; transform: scale(0.95); }
+}
+@keyframes hero-in-nav {
+  from { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes hero-fade {
+  from { opacity: 0; }
+}
+
+.hero-word { display: inline-block; }
+
+:root:not([data-hero='go']) .hero-in { opacity: 0; }
+
+:root[data-hero='go'] .hero-in {
+  animation: hero-in 300ms cubic-bezier(0.23, 1, 0.32, 1) var(--hero-delay, 0ms) backwards;
+}
+:root[data-hero='go'] .hero-in--visual {
+  animation-name: hero-in-visual;
+  animation-duration: 400ms;
+}
+/* Navbar drops in from above, together with the first word */
+:root[data-hero='go'] .hero-in--nav { animation-name: hero-in-nav; }
+
+/* ── Press feedback ──
+   Every button / clickable card scales slightly while pressed.
+   :where() keeps specificity at zero so component transitions still win. */
+:where(button, [role='button']) { transition: transform 160ms ease-out; }
+.pressable { transition: transform 160ms ease-out; }
+:where(button, [role='button'], .pressable):not(:disabled):active { transform: scale(0.97); }
 
 /* ── Accessibility: honour reduced motion ── */
 @media (prefers-reduced-motion: reduce) {
@@ -139,4 +181,27 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
+  /* Reduced ≠ none: the hero still fades in, it just doesn't move. */
+  :root[data-hero='go'] .hero-in,
+  :root[data-hero='go'] .hero-in--visual,
+  :root[data-hero='go'] .hero-in--nav {
+    animation-name: hero-fade;
+    animation-duration: 300ms !important;
+  }
+}
+
+/* ── Services spec list: hover only where a real pointer exists ── */
+.svc-row { transition: background-color 200ms ease; }
+.svc-bar {
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.svc-num, .svc-icon { transition: color 200ms ease; }
+@media (hover: hover) and (pointer: fine) {
+  .svc-row:hover { background-color: rgb(var(--bg-base-rgb) / 0.45); }
+  .svc-row:hover .svc-bar { transform: scaleY(1); }
+  .svc-row:hover .svc-num,
+  .svc-row:hover .svc-icon { color: var(--hot); }
 }

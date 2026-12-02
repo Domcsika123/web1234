@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight, Mail, Phone } from 'lucide-react';
 import { AuraCodeLockup } from './AuraCodeLogo';
 import { Magnetic } from './fx';
@@ -85,12 +86,19 @@ const useActiveSection = (ids) => {
   return active;
 };
 
-export const Navbar = ({ lang, setLang, content, ready = true }) => {
+export const Navbar = ({ lang, setLang, content }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [hovered, setHovered] = useState(null);
-  const [sectionIds] = useState(() => content.links.map((l) => l.href.slice(1)));
-  const activeSection = useActiveSection(sectionIds);
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const isHome = pathname === '/';
+  // Links are either #sections of the home page or separate pages (e.g. /gyik).
+  const [sectionIds] = useState(() =>
+    content.links.filter((l) => l.href.startsWith('#')).map((l) => l.href.slice(1))
+  );
+  const scrolledSection = useActiveSection(sectionIds);
+  const activeSection = isHome ? scrolledSection : pathname.slice(1);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 40);
@@ -106,6 +114,15 @@ export const Navbar = ({ lang, setLang, content, ready = true }) => {
   const scrollToSection = (href) => {
     const isMobile = window.innerWidth < 1024;
     setIsMobileMenuOpen(false);
+    // Separate page, or a home section while on another page: route there
+    // (the home page scrolls to the #hash itself).
+    const isPage = href.startsWith('/');
+    const onPageWithTarget = !isPage && document.querySelector(href);
+    if (isPage || !onPageWithTarget) {
+      const to = isPage ? href : `/${href}`;
+      if (to !== pathname) setTimeout(() => navigate(to), isMobile ? 350 : 0);
+      return;
+    }
     setTimeout(() => {
       const element = document.querySelector(href);
       if (element) {
@@ -119,30 +136,30 @@ export const Navbar = ({ lang, setLang, content, ready = true }) => {
 
   return (
     <>
-      <motion.nav
-        initial={{ y: -100, opacity: 0 }}
-        animate={ready ? { y: 0, opacity: 1 } : {}}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed top-0 left-0 right-0 z-50 px-4 pt-3 lg:pt-4"
+      {/* Enters with the hero choreography (CSS, see .hero-in--nav in fx.css) */}
+      <nav
+        className="hero-in hero-in--nav fixed top-0 left-0 right-0 z-50 px-4 pt-3 lg:pt-4"
         data-testid="navbar"
       >
         <div
-          className={`mx-auto flex items-center justify-between rounded-2xl border transition-all duration-500 ${
+          className={`mx-auto flex items-center justify-between rounded-2xl border transition-[max-width,height,padding,background-color,border-color,box-shadow] duration-500 ${
             isScrolled
               ? 'max-w-6xl h-16 px-4 lg:px-5 border-line bg-primary-dark/95 backdrop-blur-xl shadow-lg shadow-primary-dark/20'
               : 'max-w-7xl h-20 px-2 lg:px-8 border-transparent bg-transparent'
           }`}
         >
           <a
-            href="#"
+            href="/"
             onClick={(e) => {
               e.preventDefault();
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              if (isHome) window.scrollTo({ top: 0, behavior: 'smooth' });
+              else navigate('/');
             }}
             className="flex items-center gap-2.5"
             data-testid="navbar-logo"
           >
-            <AuraCodeLockup className={`transition-all duration-500 ${isScrolled ? 'h-9 w-auto' : 'h-11 w-auto'}`} />
+            {/* Shrinks with transform instead of animating height */}
+            <AuraCodeLockup className={`h-11 w-auto origin-left transition-transform duration-500 ${isScrolled ? 'scale-[0.82]' : 'scale-100'}`} />
           </a>
 
           <div
@@ -215,7 +232,7 @@ export const Navbar = ({ lang, setLang, content, ready = true }) => {
             />
           </button>
         </div>
-      </motion.nav>
+      </nav>
 
       <AnimatePresence>
         {isMobileMenuOpen && (

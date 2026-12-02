@@ -2,12 +2,12 @@ import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { MessageSquare, PenTool, Code, Rocket, HeartHandshake } from 'lucide-react';
-import { SectionHeader } from './fx';
+import { REVEAL_IN_VIEW, SectionHeader, revealOnView } from './fx';
 
 const stepIcons = [MessageSquare, PenTool, Code, Rocket, HeartHandshake];
 
 export const Process = ({ content }) => {
-  const [headRef, inView] = useInView({ triggerOnce: true, threshold: 0.2 });
+  const [headRef, inView] = useInView(REVEAL_IN_VIEW);
   const listRef = useRef(null);
   const [active, setActive] = useState(0);
   const steps = content.steps;
@@ -86,16 +86,13 @@ export const Process = ({ content }) => {
                 return (
                   <motion.div
                     key={step.number}
-                    initial={{ opacity: 0, x: 30 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, amount: 0.5 }}
-                    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                    {...revealOnView()}
                     className="relative flex gap-6"
                     data-testid={`process-step-${index}`}
                   >
                     <div className="relative z-10 flex-shrink-0">
                       <div
-                        className={`flex h-14 w-14 items-center justify-center rounded-2xl border-2 transition-all duration-500 ${
+                        className={`flex h-14 w-14 items-center justify-center rounded-2xl border-2 transition-[background-color,border-color,color] duration-500 ${
                           isActive
                             ? 'border-accent bg-accent text-primary'
                             : reached

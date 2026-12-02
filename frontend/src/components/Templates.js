@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { ArrowUpRight, Eye } from 'lucide-react';
-import { SectionHeader, TiltCard } from './fx';
+import { REVEAL_IN_VIEW, SectionHeader, TiltCard, revealOnView } from './fx';
 
 const TemplateCard = ({ template, index, mobile = false, onPreview, isExpanding, isActive, cardRef, previewLabel, domain }) => {
     const card = (
@@ -44,7 +44,7 @@ const TemplateCard = ({ template, index, mobile = false, onPreview, isExpanding,
             <div className="flex flex-1 flex-col p-5">
                 <div className="flex items-start justify-between gap-3">
                     <h3 className="text-xl font-bold text-fg">{template.title}</h3>
-                    <ArrowUpRight className="h-5 w-5 flex-shrink-0 text-fg-3 transition-all duration-300 group-hover/tilt:rotate-45 group-hover/tilt:text-tone" />
+                    <ArrowUpRight className="h-5 w-5 flex-shrink-0 text-fg-3 transition-[transform,color] duration-300 group-hover/tilt:rotate-45 group-hover/tilt:text-tone" />
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-fg-2">{template.description}</p>
                 <button
@@ -53,7 +53,7 @@ const TemplateCard = ({ template, index, mobile = false, onPreview, isExpanding,
                     data-testid={`template-cta-${index}`}
                 >
                     {previewLabel}
-                    <span className="h-px w-8 bg-current transition-all duration-300 group-hover/tilt:w-14" />
+                    <span className="h-px w-8 bg-current transition-[width] duration-300 group-hover/tilt:w-14" />
                 </button>
             </div>
         </div>
@@ -73,23 +73,23 @@ const TemplateCard = ({ template, index, mobile = false, onPreview, isExpanding,
 
     return (
         <motion.article
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, delay: (index % 3) * 0.1, ease: [0.22, 1, 0.36, 1] }}
+            {...revealOnView((index % 3) * 0.06)}
             className={`cursor-pointer ${isExpanding ? 'invisible' : ''}`}
             onClick={() => onPreview && onPreview(template)}
             data-testid={`template-card-${index}`}
         >
-            <TiltCard max={8} className="h-full rounded-2xl">
-                {card}
-            </TiltCard>
+            {/* Wrapper owns the press scale: the article and tilt layers carry inline transforms */}
+            <div className="pressable h-full">
+                <TiltCard max={8} className="h-full rounded-2xl">
+                    {card}
+                </TiltCard>
+            </div>
         </motion.article>
     );
 };
 
 export const Templates = ({ content }) => {
-    const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
+    const [ref, inView] = useInView(REVEAL_IN_VIEW);
     const [expandedTemplate, setExpandedTemplate] = useState(null);
     const [activeIndex, setActiveIndex] = useState(0);
     const scrollRef = useRef(null);
@@ -176,7 +176,7 @@ export const Templates = ({ content }) => {
                     {content.list.map((_, i) => (
                         <div
                             key={i}
-                            className={`rounded-full transition-all duration-300 ${i === activeIndex ? 'w-6 h-2 bg-tone' : 'w-2 h-2 bg-fg/20'}`}
+                            className={`rounded-full transition-[width,background-color] duration-300 ${i === activeIndex ? 'w-6 h-2 bg-tone' : 'w-2 h-2 bg-fg/20'}`}
                         />
                     ))}
                 </div>

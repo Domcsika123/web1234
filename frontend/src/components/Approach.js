@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { ArrowRight, Check, Target, TrendingUp, Wrench } from 'lucide-react';
-import { SectionTag, SpotlightCard } from './fx';
+import { REVEAL_IN_VIEW, SectionTag, SpotlightCard, revealMotion, revealOnView } from './fx';
 
 const goalIcons = [Target, TrendingUp, Wrench];
 
@@ -39,7 +39,7 @@ const GoalSelector = ({ content }) => {
                 <Icon className="h-5 w-5" />
               </span>
               <span className="relative text-base lg:text-lg font-semibold">{goal}</span>
-              <ArrowRight className={`relative ml-auto h-5 w-5 transition-all ${isActive ? 'opacity-100 translate-x-0 text-tone' : 'opacity-0 -translate-x-2'}`} />
+              <ArrowRight className={`relative ml-auto h-5 w-5 transition-[opacity,transform,color] ${isActive ? 'opacity-100 translate-x-0 text-tone' : 'opacity-0 -translate-x-2'}`} />
             </button>
           );
         })}
@@ -85,7 +85,7 @@ const GoalSelector = ({ content }) => {
 };
 
 export const Approach = ({ content }) => {
-  const [goalRef, goalInView] = useInView({ triggerOnce: true, threshold: 0.2 });
+  const [goalRef, goalInView] = useInView(REVEAL_IN_VIEW);
 
   return (
     <section id="approach" className="theme-light bg-canvas text-fg relative py-24 lg:py-32 overflow-hidden" data-testid="approach-section">
@@ -93,20 +93,14 @@ export const Approach = ({ content }) => {
         {/* Interactive goal selector */}
         <div ref={goalRef}>
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={goalInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
+            {...revealMotion(goalInView)}
             className="mb-10 max-w-3xl mx-auto text-center lg:mx-0 lg:text-left"
           >
             <SectionTag>{content.tag}</SectionTag>
             <p className="mt-6 font-mono text-sm text-fg-3">{content.questionIntro}</p>
             <h3 className="mt-3 text-2xl lg:text-4xl font-bold text-fg">{content.question}</h3>
           </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={goalInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.15 }}
-          >
+          <motion.div {...revealMotion(goalInView, 0.08)}>
             <GoalSelector content={content} />
           </motion.div>
           <p className="mt-8 text-center lg:text-left text-fg-2">{content.answerLine}</p>
@@ -114,10 +108,7 @@ export const Approach = ({ content }) => {
 
         {/* Partner statement */}
         <motion.blockquote
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.7 }}
+          {...revealOnView()}
           className="relative mt-24 max-w-4xl pl-8 lg:pl-12"
         >
           <span className="absolute left-0 top-0 h-full w-[3px] rounded-full bg-gradient-to-b from-tone via-tone to-transparent" />

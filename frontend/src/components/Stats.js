@@ -1,13 +1,10 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import CountUp from 'react-countup';
-import { SectionTag } from './fx';
+import { REVEAL_IN_VIEW, SectionTag, revealMotion } from './fx';
 
 export const Stats = ({ content }) => {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
+  const [ref, inView] = useInView(REVEAL_IN_VIEW);
 
   return (
     <section
@@ -24,9 +21,7 @@ export const Stats = ({ content }) => {
 
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
+          {...revealMotion(inView)}
           className="text-center mb-16"
         >
           <SectionTag>{content.tag}</SectionTag>
@@ -36,9 +31,7 @@ export const Stats = ({ content }) => {
           {content.items.map((stat, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 50 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: index * 0.2 }}
+              {...revealMotion(inView, 0.08 + index * 0.06)}
               className="text-center group"
               data-testid={`stat-item-${index}`}
             >
@@ -53,7 +46,7 @@ export const Stats = ({ content }) => {
                     <CountUp
                       end={stat.value}
                       duration={2.5}
-                      delay={0.5 + index * 0.2}
+                      delay={0.2 + index * 0.06}
                     />
                   )}
                   <span>{stat.suffix}</span>
@@ -73,7 +66,7 @@ export const Stats = ({ content }) => {
                 className="w-16 h-[2px] bg-gradient-to-r from-transparent via-tone to-transparent mx-auto mt-6"
                 initial={{ scaleX: 0 }}
                 animate={inView ? { scaleX: 1 } : {}}
-                transition={{ duration: 0.8, delay: 0.8 + index * 0.2 }}
+                transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1], delay: 0.3 + index * 0.06 }}
               />
             </motion.div>
           ))}
@@ -81,9 +74,7 @@ export const Stats = ({ content }) => {
 
         {/* Bottom tags */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.6, delay: 1 }}
+          {...revealMotion(inView, 0.25)}
           className="flex flex-wrap justify-center gap-4 mt-16"
         >
           {content.tags.map((tag, index) => (

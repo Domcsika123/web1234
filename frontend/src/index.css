@@ -181,7 +181,9 @@ h6 {
   text-decoration-thickness: 1px;
   transition: text-decoration-thickness 150ms ease, color 150ms ease;
 }
-.link:hover { text-decoration-thickness: 2px; color: var(--link-hover); }
+@media (hover: hover) and (pointer: fine) {
+  .link:hover { text-decoration-thickness: 2px; color: var(--link-hover); }
+}
 
 /* Noise texture overlay */
 .noise-overlay::before {

@@ -3,13 +3,10 @@ import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Mail, Phone, MapPin, Send, CheckCircle } from 'lucide-react';
 import { LegalModal } from './LegalModal';
-import { SectionTag } from './fx';
+import { REVEAL_IN_VIEW, SectionTag, revealMotion } from './fx';
 
 export const Contact = ({ content }) => {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
+  const [ref, inView] = useInView(REVEAL_IN_VIEW);
 
   const [formData, setFormData] = useState({
     name: '',
@@ -75,9 +72,7 @@ export const Contact = ({ content }) => {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.6 }}
+          {...revealMotion(inView)}
           className="text-center mb-16"
         >
           <SectionTag>{content.tag}</SectionTag>
@@ -91,11 +86,7 @@ export const Contact = ({ content }) => {
 
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
           {/* Contact Info */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={inView ? { opacity: 1 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
+          <motion.div {...revealMotion(inView, 0.08)}>
             <h3 className="text-2xl font-bold mb-8">{content.title}</h3>
             <p className="text-fg-2 mb-8 leading-relaxed">
               {content.lead}
@@ -105,9 +96,7 @@ export const Contact = ({ content }) => {
               {contactInfo.map((info, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0 }}
-                  animate={inView ? { opacity: 1 } : {}}
-                  transition={{ duration: 0.4, delay: 0.3 + index * 0.1 }}
+                  {...revealMotion(inView, 0.14 + index * 0.05)}
                   className="flex items-start gap-4 py-5"
                   data-testid={`contact-info-${index}`}
                 >
@@ -145,11 +134,7 @@ export const Contact = ({ content }) => {
           </motion.div>
 
           {/* Contact Form */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={inView ? { opacity: 1 } : {}}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
+          <motion.div {...revealMotion(inView, 0.14)}>
             <form onSubmit={handleSubmit} className="space-y-6" data-testid="contact-form">
               <div>
                 <label className="block font-mono text-xs text-fg mb-2">
@@ -234,12 +219,10 @@ export const Contact = ({ content }) => {
                 </label>
               </div>
 
-              <motion.button
+              <button
                 type="submit"
                 disabled={isLoading}
                 className="btn-primary w-full flex items-center justify-center gap-2 group disabled:opacity-60"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
                 data-testid="contact-submit-btn"
               >
                 {isSubmitted ? (
@@ -255,7 +238,7 @@ export const Contact = ({ content }) => {
                     <Send className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </>
                 )}
-              </motion.button>
+              </button>
             </form>
           </motion.div>
         </div>
