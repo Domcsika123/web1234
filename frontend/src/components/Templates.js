@@ -3,6 +3,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { ArrowUpRight, Eye } from 'lucide-react';
 import { REVEAL_IN_VIEW, SectionHeader, TiltCard, revealOnView } from './fx';
+import { Parallax } from './motion/scroll';
+
+// Desktop columns drift at different speeds; the middle one against the others
+const COLUMN_DRIFT = [28, -18, 28];
 
 const TemplateCard = ({ template, index, mobile = false, onPreview, isExpanding, isActive, cardRef, previewLabel, domain }) => {
     const card = (
@@ -137,6 +141,7 @@ export const Templates = ({ content }) => {
             className="theme-light py-24 lg:py-36 relative overflow-hidden bg-canvas text-fg"
             data-testid="templates-section"
         >
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 dot-bg fade-mask-y opacity-60" />
 
             <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
                 <SectionHeader
@@ -183,15 +188,16 @@ export const Templates = ({ content }) => {
 
                 <div className="hidden lg:grid grid-cols-3 gap-7">
                     {content.list.map((template, index) => (
-                        <TemplateCard
-                            key={template.id}
-                            template={template}
-                            index={index}
-                            onPreview={handlePreview}
-                            isExpanding={expandedTemplate?.id === template.id}
-                            previewLabel={content.preview}
-                            domain={content.domain}
-                        />
+                        <Parallax key={template.id} distance={COLUMN_DRIFT[index % 3]}>
+                            <TemplateCard
+                                template={template}
+                                index={index}
+                                onPreview={handlePreview}
+                                isExpanding={expandedTemplate?.id === template.id}
+                                previewLabel={content.preview}
+                                domain={content.domain}
+                            />
+                        </Parallax>
                     ))}
                 </div>
             </div>

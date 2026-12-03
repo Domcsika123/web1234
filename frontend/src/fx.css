@@ -22,7 +22,7 @@
   font-variant-numeric: tabular-nums;
   opacity: 0;
   transform: translateY(8px);
-  transition: opacity 500ms var(--tag-ease), transform 500ms var(--tag-ease);
+  transition: opacity 750ms var(--tag-ease), transform 750ms var(--tag-ease);
 }
 
 .section-tag-num {
@@ -45,7 +45,7 @@
   height: 1.6px;
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 700ms var(--tag-ease) 90ms;
+  transition: transform 1050ms var(--tag-ease) 135ms;
 }
 
 .section-tag-label {
@@ -56,7 +56,7 @@
   line-height: 1.5;
   text-align: start;
   clip-path: inset(0 100% 0 0);
-  transition: clip-path 650ms var(--tag-ease) 180ms;
+  transition: clip-path 975ms var(--tag-ease) 270ms;
 }
 
 .section-tag[data-shown='true'] .section-tag-index {

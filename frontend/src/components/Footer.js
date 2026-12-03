@@ -44,7 +44,7 @@ export const Footer = ({ content }) => {
           {/* Links Columns */}
           {content.columns.map((column, columnIndex) => (
             <div key={columnIndex}>
-              <h4 className="font-bold text-fg mb-4">{column.title}</h4>
+              <h2 className="font-bold text-fg mb-4">{column.title}</h2>
               <ul className="space-y-3">
                 {column.links.map((link, linkIndex) => (
                   <li key={linkIndex}>

@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { createContext, useContext, useRef } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 
@@ -7,6 +7,20 @@ import { useInView } from 'react-intersection-observer';
    replays on scroll-back. Fade + 10px rise, 350ms strong ease-out.
    (Reduced motion: MotionConfig in App.js drops the rise, keeps the fade.) */
 export const EASE_OUT = [0.23, 1, 0.32, 1];
+
+/* True when the page arrived as prerendered HTML (scripts/prerender.mjs): the
+   hero is already on screen, so React must not hide it again to replay its
+   entrance (that would also push LCP back). Evaluated at import time, before
+   createRoot replaces the static markup. Scroll reveals further down still run. */
+export const PRERENDERED =
+  typeof document !== 'undefined' && !!document.getElementById('root')?.firstElementChild;
+
+// Entrance animation for above-the-fold elements
+export const introMotion = (delay = 0, from = { opacity: 0, y: 20 }, duration = 0.7) => ({
+  initial: PRERENDERED ? false : from,
+  animate: { opacity: 1, y: 0, scale: 1 },
+  transition: { duration, delay },
+});
 export const REVEAL_IN_VIEW = { triggerOnce: true, rootMargin: '-80px' };
 const REVEAL_Y = 10;
 const REVEAL_DURATION = 0.35;
@@ -16,6 +30,13 @@ export const revealMotion = (inView, delay = 0) => ({
   initial: { opacity: 0, y: REVEAL_Y },
   animate: inView ? { opacity: 1, y: 0 } : {},
   transition: { duration: REVEAL_DURATION, ease: EASE_OUT, delay },
+});
+
+// Section headings (tag, title, subtitle) reveal 50% slower than the content
+export const HEADING_SLOW = 1.5;
+export const revealHeading = (inView, delay = 0) => ({
+  ...revealMotion(inView, delay),
+  transition: { duration: REVEAL_DURATION * HEADING_SLOW, ease: EASE_OUT, delay },
 });
 
 // For an element that observes itself (whileInView)
@@ -30,11 +51,13 @@ export const isTouchDevice = () =>
   typeof window !== 'undefined' && window.matchMedia('(hover: none), (pointer: coarse)').matches;
 
 /* ── Section index marker: "02/08 ──── AMIT GARANTÁLUNK" ──────── */
-const SECTION_TOTAL = '08';
+// Each page sets how many numbered sections it has.
+export const SectionTotal = createContext('08');
 
 export const SectionTag = ({ children, className = '' }) => {
   // Draws itself in once, the first time it scrolls into view
   const [ref, shown] = useInView(REVEAL_IN_VIEW);
+  const SECTION_TOTAL = useContext(SectionTotal);
   const [, index, label] = String(children).match(/^\s*(\d+)\s*\/\/\s*(.+)$/) || [null, null, String(children)];
 
   return (
@@ -52,7 +75,7 @@ export const SectionTag = ({ children, className = '' }) => {
 };
 
 /* ── Word-by-word masked reveal ───────────────────────────────── */
-export const RevealWords = ({ text, className = '', delay = 0, inView = true, stagger = 0.045 }) => {
+export const RevealWords = ({ text, className = '', delay = 0, inView = true, stagger = 0.045, duration = 0.45 }) => {
   const words = String(text).split(' ');
   return (
     <span className={className}>
@@ -60,9 +83,11 @@ export const RevealWords = ({ text, className = '', delay = 0, inView = true, st
         <span key={i} className="inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em]">
           <motion.span
             className="inline-block"
-            initial={{ y: '110%' }}
+            // Prerendered: start from the `animate` value (shown in the hero,
+            // still hidden-until-in-view for section headers)
+            initial={PRERENDERED ? false : { y: '110%' }}
             animate={inView ? { y: 0 } : { y: '110%' }}
-            transition={{ duration: 0.45, ease: EASE_OUT, delay: delay + i * stagger }}
+            transition={{ duration, ease: EASE_OUT, delay: delay + i * stagger }}
           >
             {word}
             {i < words.length - 1 ? ' ' : ''}
@@ -74,26 +99,30 @@ export const RevealWords = ({ text, className = '', delay = 0, inView = true, st
 };
 
 /* ── Standard section header ──────────────────────────────────── */
+const WORD_STAGGER = 0.045 * HEADING_SLOW;
+const WORD_DURATION = 0.45 * HEADING_SLOW;
 export const SectionHeader = ({ tag, start, accent, subtitle, inView, align = 'center', testId, className = '' }) => {
   const centered = align === 'center';
   // Headers are always centred on mobile; `left` only applies from lg up.
   return (
     <div className={`text-center mx-auto ${centered ? '' : 'lg:text-left lg:mx-0'} max-w-3xl ${className}`}>
-      <motion.div {...revealMotion(inView)}>
+      <motion.div {...revealHeading(inView)}>
         <SectionTag>{tag}</SectionTag>
       </motion.div>
       <h2 className="text-headline font-bold mt-5" data-testid={testId}>
-        <RevealWords text={start} inView={inView} delay={0.1} />{' '}
+        <RevealWords text={start} inView={inView} delay={0.1} stagger={WORD_STAGGER} duration={WORD_DURATION} />{' '}
         <RevealWords
           text={accent}
           inView={inView}
-          delay={0.1 + start.split(' ').length * 0.045}
+          delay={0.1 + start.split(' ').length * WORD_STAGGER}
+          stagger={WORD_STAGGER}
+          duration={WORD_DURATION}
           className="gradient-text-animated"
         />
       </h2>
       {subtitle && (
         <motion.p
-          {...revealMotion(inView, 0.2)}
+          {...revealHeading(inView, 0.3)}
           className={`text-fg-2 mt-5 text-lg mx-auto ${centered ? 'max-w-2xl' : 'max-w-xl lg:mx-0'}`}
         >
           {subtitle}

@@ -1,0 +1,21 @@
+{
+  "site": "https://auracode.hu",
+  "indexable": [
+    { "path": "/", "priority": "1.0" },
+    { "path": "/szolgaltatasok", "priority": "0.9" },
+    { "path": "/weboldal-keszites", "priority": "0.9" },
+    { "path": "/hirdeteskezeles", "priority": "0.9" },
+    { "path": "/automatizacio", "priority": "0.9" },
+    { "path": "/egyedi-szoftver-crm", "priority": "0.9" },
+    { "path": "/kapcsolat", "priority": "0.7" },
+    { "path": "/gyik", "priority": "0.6" }
+  ],
+  "prerenderOnly": [
+    "/preview/gastro",
+    "/preview/fitness",
+    "/preview/law",
+    "/preview/barber",
+    "/preview/wedding",
+    "/preview/beauty"
+  ]
+}

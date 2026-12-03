@@ -8,7 +8,8 @@ import {
   Smartphone,
   Cog,
 } from 'lucide-react';
-import { RevealWords } from './fx';
+import { PRERENDERED } from './fx';
+import { SpitHeadline } from './SpitHeadline';
 
 export const Hero = ({ content }) => {
   const containerRef = useRef(null);
@@ -40,31 +41,22 @@ export const Hero = ({ content }) => {
           <div className="grid lg:grid-cols-2 gap-4 lg:gap-16 items-center">
             {/* Text Content */}
             <div className="order-2 lg:order-1">
-              <h1 className="text-display font-bold leading-tight mb-6" data-testid="hero-headline">
-                <RevealWords text={content.headlineStart} delay={0.2} stagger={0.06} />{' '}
-                <RevealWords
-                  text={content.headlineAccent}
-                  delay={0.2 + content.headlineStart.split(' ').length * 0.06}
-                  stagger={0.06}
-                  className="gradient-text-animated"
-                />
-              </h1>
+              {/* The cube "spits out" the title on load (FLIP, see SpitHeadline) */}
+              <SpitHeadline
+                start={content.headlineStart}
+                accent={content.headlineAccent}
+                accentClassName="gradient-text-animated"
+                className="text-display font-bold leading-tight mb-6"
+                testId="hero-headline"
+                sourceSelector=".cube-container"
+              />
 
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.7 }}
-                className="text-lg lg:text-xl text-fg-2 mb-10 max-w-xl"
-                data-testid="hero-subtitle"
-              >
-                {content.subtitle}
-              </motion.p>
 
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.85 }}
-                className="flex flex-wrap gap-4"
+                transition={{ duration: 0.7, delay: 2.2 }}
+                className="mt-4 flex flex-wrap gap-4"
               >
                 <motion.button
                   onClick={() => scrollToSection('#contact')}
@@ -78,7 +70,7 @@ export const Hero = ({ content }) => {
                 </motion.button>
 
                 <motion.button
-                  onClick={() => scrollToSection('#services')}
+                  onClick={() => scrollToSection('#szolgaltatasaink')}
                   className="btn-secondary"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
@@ -90,9 +82,9 @@ export const Hero = ({ content }) => {
             </div>
 
             {/* 3D Element */}
-            <div className="order-1 lg:order-2 flex justify-center items-center scale-[0.7] -my-8 lg:scale-100 lg:my-0">
+            <div className="order-1 lg:order-2 flex justify-center items-center scale-[1.15] my-7 lg:scale-[1.3] lg:my-12">
               <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
+                initial={PRERENDERED ? false : { opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.8, delay: 0.3 }}
                 className="relative"

@@ -143,7 +143,7 @@ export const BarberPreview = () => {
                     >
                         <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
                             <button
-                                onClick={() => { navigate('/'); setTimeout(() => document.getElementById('templates')?.scrollIntoView({ behavior: 'smooth' }), 100); }}
+                                onClick={() => navigate('/weboldal-keszites#templates')}
                                 className="flex items-center gap-2 text-[#00FF00] font-semibold hover:text-white transition-colors"
                             >
                                 <ArrowLeft size={18} />

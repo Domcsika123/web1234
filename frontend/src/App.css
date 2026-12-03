@@ -274,6 +274,11 @@ section {
   padding: 0 16px;
 }
 
+/* Answers are force-mounted (static HTML for crawlers), so hide closed ones */
+.faq-item [role="region"][data-state="closed"] {
+  display: none;
+}
+
 .faq-trigger {
   transition: color 300ms ease, transform 160ms ease-out;
 }

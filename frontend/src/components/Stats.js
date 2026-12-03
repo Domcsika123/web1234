@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import CountUp from 'react-countup';
-import { REVEAL_IN_VIEW, SectionTag, revealMotion } from './fx';
+import { REVEAL_IN_VIEW, SectionTag, revealMotion, revealHeading } from './fx';
 
 export const Stats = ({ content }) => {
   const [ref, inView] = useInView(REVEAL_IN_VIEW);
@@ -21,7 +21,7 @@ export const Stats = ({ content }) => {
 
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         <motion.div
-          {...revealMotion(inView)}
+          {...revealHeading(inView)}
           className="text-center mb-16"
         >
           <SectionTag>{content.tag}</SectionTag>

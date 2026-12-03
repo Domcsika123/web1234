@@ -1,41 +1,48 @@
+import { de } from "./content.de";
+
 export const content = {
     hu: {
         meta: {
-            title: "AuraCode | Weboldal Készítés Vállalkozásoknak",
+            title: "AuraCode | Digitális megoldások vállalkozásoknak",
+            description: "Weboldal készítés, hirdetéskezelés, üzleti automatizáció és egyedi CRM fejlesztés kkv-knak. Fix ár, átlátható folyamat, ingyenes konzultáció.",
         },
         navbar: {
             links: [
-                { key: "services", name: "Szolgáltatások", href: "#services" },
-                { key: "templates", name: "Sablonok", href: "#templates" },
-                { key: "process", name: "Folyamat", href: "#process" },
+                { key: "home", name: "Főoldal", href: "/" },
                 { key: "faq", name: "GYIK", href: "/gyik" },
+                { key: "contact", name: "Kapcsolat", href: "/kapcsolat" },
             ],
+            servicesLabel: "Szolgáltatások",
+            servicesAll: "Összes szolgáltatás",
+            servicesAllDesc: "Áttekintés mind a négy területről",
             cta: "Ingyenes konzultáció",
+            menuLabel: "Menü",
             languageLabel: "Nyelv",
             langHu: "Magyar",
             langEn: "Angol",
+            langDe: "Német",
         },
         hero: {
-            headlineStart: "Professzionális weboldal",
+            headlineStart: "Digitális megoldások",
             headlineAccent: "vállalkozásod növekedéséhez",
             subtitle:
-                "Prémium weboldalak kis- és középvállalkozások részére. Modern, SEO-optimalizált honlapok 1-4 hét alatt, fix áron.",
+                "Weboldal, hirdetéskezelés, üzleti automatizáció és egyedi szoftver kis- és középvállalkozásoknak. Egy csapat, átlátható folyamat, fix árak.",
             primaryCta: "Ingyenes konzultáció",
-            secondaryCta: "Szolgáltatások megtekintése",
+            secondaryCta: "Szolgáltatásaink",
         },
         approach: {
-            tag: "01 // A SZEMLÉLETÜNK",
-            headlineStart: "A legtöbb weboldal elkészül... majd nem válik valódi",
+            tag: "02 // A SZEMLÉLETÜNK",
+            headlineStart: "A legtöbb digitális fejlesztés elkészül... majd nem válik valódi",
             headlineAccent: "üzleti eszközzé.",
             paragraphs: [
                 "Szép, de nem támogatja tudatosan az ügyfélszerzést.",
-                "Modern, viszont nem felhasználóbarát.",
+                "Modern, viszont nem illeszkedik a napi működéshez.",
             ],
             painPointsTitle: "Mi is láttunk:",
             painPoints: [
                 "digitális megoldásokat, amelyek nem illeszkednek a működéshez",
                 "projekteket, ahol a célok nem voltak egyértelműek",
-                "oldalakat, amelyek elkészültek, de nem kaptak irányt a fejlődéshez",
+                "megoldásokat, amelyek elkészültek, de nem kaptak irányt a fejlődéshez",
             ],
             strategyStart: "Ezért döntöttünk úgy, hogy",
             strategyAccent: "stratégiai szemlélettel",
@@ -51,18 +58,18 @@ export const content = {
             weBuild: "Ezt építjük hozzá",
             goalAnswers: [
                 {
-                    title: "Oldal, ami megkeresést hoz",
+                    title: "Rendszer, ami megkeresést hoz",
                     points: [
-                        "Egyértelmű ajánlatkérő és kapcsolati pontok minden szekcióban",
-                        "Gyors betöltés, hogy senki ne lépjen le várakozás miatt",
-                        "Bizalomépítő elemek: garancia, folyamat, válaszidő",
+                        "Weboldal egyértelmű ajánlatkérési pontokkal",
+                        "Célzott hirdetések, amelyek a megfelelő közönséget érik el",
+                        "Mérés, hogy lásd, melyik csatorna hoz ügyfelet",
                     ],
                 },
                 {
-                    title: "Értékesítést támogató felület",
+                    title: "Értékesítést támogató rendszer",
                     points: [
                         "Átlátható termék- és szolgáltatásbemutatás",
-                        "Egyszerű vásárlási vagy foglalási útvonal",
+                        "Ügyfelek, ajánlatok és teendők egy helyen, CRM-ben",
                         "Mérés, hogy lásd, mi működik és mi nem",
                     ],
                 },
@@ -75,20 +82,20 @@ export const content = {
                     ],
                 },
             ],
-            partnerStart: "Nem klasszikus webfejlesztőként gondolkodunk.",
+            partnerStart: "Nem egyszerű kivitelezőként gondolkodunk.",
             partnerAccent: "Digitális partnerként dolgozunk",
             partnerEnd: ", a stratégiai tervezéstől a megvalósításon át a folyamatos fejlesztésig.",
         },
         stats: {
-            tag: "02 // AMIT GARANTÁLUNK",
+            tag: "03 // AMIT GARANTÁLUNK",
             items: [
                 { value: 30, suffix: "", label: "Nap Garancia", description: "minden projektre" },
                 { value: 100, suffix: "%", label: "Mobilbarát", description: "minden képernyőméreten" },
             ],
-            tags: ["1-4 HÉT", "FIX ÁR", "EREDMÉNYGARANCIA"],
+            tags: ["1-4 HÉT", "FIX ÁR", "INGYENES DEMÓ 24 ÓRÁN BELÜL"],
         },
         services: {
-            tag: "03 // AMIT KAPSZ TŐLÜNK",
+            tag: "04 // WEBOLDAL: AMIT KAPSZ",
             headlineStart: "Nem csak egy weboldalt, hanem egy működő",
             headlineAccent: "ügyfélszerző rendszert",
             subtitle: "Minden fontos elemmel, ami a sikeres online jelenléthez kell.",
@@ -123,7 +130,7 @@ export const content = {
             ],
         },
         templates: {
-            tag: "04 // WEBOLDAL SABLONOK",
+            tag: "05 // WEBOLDAL SABLONOK",
             headlineStart: "Választható",
             headlineAccent: "iparági sablonok",
             subtitle: "Ezek csak kiindulópontok. Bármilyen egyedi funkciót vagy designt megvalósítunk.",
@@ -182,40 +189,40 @@ export const content = {
             ],
         },
         process: {
-            tag: "05 // HOGYAN DOLGOZUNK",
+            tag: "03 // HOGYAN DOLGOZUNK",
             headlineStart: "Átlátható, gyors,",
             headlineAccent: "kiszámítható folyamat",
             subtitle: "Mindig tudod, hol tartunk",
             steps: [
                 {
                     number: "01",
-                    title: "Brief & Igényfelmérés",
-                    description: "Célok és versenytársak átbeszélése.",
+                    title: "Igényfelmérés",
+                    description: "Célok, jelenlegi működés és lehetőségek átbeszélése.",
                 },
                 {
                     number: "02",
-                    title: "Tervezés & Wireframe",
-                    description: "Struktúra és vizuális terv.",
+                    title: "Tervezés",
+                    description: "Megoldási terv és részletes ajánlat.",
                 },
                 {
                     number: "03",
-                    title: "Fejlesztés",
-                    description: "Modern technológia, biztonságos, skálázható.",
+                    title: "Megvalósítás",
+                    description: "Fejlesztés, beállítás és tesztelés.",
                 },
                 {
                     number: "04",
                     title: "Átadás & Élesítés",
-                    description: "Technikai beállítások és betanítás.",
+                    description: "Élesítés, beállítások és betanítás.",
                 },
                 {
                     number: "05",
                     title: "Támogatás",
-                    description: "30 nap garancia és karbantartás.",
+                    description: "Mérés, finomhangolás és folyamatos fejlesztés.",
                 },
             ],
         },
         pricing: {
-            tag: "06 // ÁRAZÁS",
+            tag: "07 // WEBOLDAL ÁRAK",
             headlineStart: "Átlátható árak,",
             headlineAccent: "rejtett költségek nélkül",
             subtitle: "Válaszd ki a vállalkozásodhoz illő csomagot. Minden ár bruttó végösszeg.",
@@ -246,15 +253,99 @@ export const content = {
                 {
                     name: "Webshop",
                     subtitle: "Online értékesítés, korlátlan termékkel",
-                    price: "299 990 Ft-tól",
+                    price: "249 990 Ft-tól",
                     includes: ["Korlátlan termékszám", "Kosár és fizetési integráció", "Reszponzív dizájn", "Alap SEO", "Domain és tárhely beüzemelés", "30 nap garancia"],
                     excludes: ["Termékfotózás", "Termékleírások", "Egyedi szállítási integráció"],
                 },
             ],
         },
+        // Screen copy for the sticky device scenes (website service, problem block)
+        machineDemo: {
+            brand: "Minta Fodrászat",
+            modern: {
+                nav: [
+                    "Szolgáltatások",
+                    "Árlista",
+                    "Kapcsolat"
+                ],
+                title: "Frizura, ami hozzád illik",
+                subtitle: "Női, férfi és gyerek hajvágás Budapesten.",
+                cta: "Időpontfoglalás",
+                cards: [
+                    {
+                        title: "Szolgáltatások",
+                        text: "Vágás, festés, styling"
+                    },
+                    {
+                        title: "Árlista",
+                        text: "Átlátható árak online"
+                    },
+                    {
+                        title: "Kapcsolat",
+                        text: "Írj vagy hívj minket"
+                    }
+                ]
+            },
+            search: {
+                query: "fodrász budapest",
+                results: [
+                    {
+                        title: "Első Példa Szalon – Hajvágás és festés",
+                        url: "elsopeldaszalon.example",
+                        text: "Hajvágás, festés és styling a belvárosban."
+                    },
+                    {
+                        title: "Második Példa Fodrászat – Női és férfi",
+                        url: "masodikpelda.example",
+                        text: "Női és férfi hajvágás bejelentkezéssel."
+                    },
+                    {
+                        title: "Harmadik Példa Borbély – Férfi hajvágás",
+                        url: "harmadikpelda.example",
+                        text: "Klasszikus férfi hajvágás és szakállformázás."
+                    },
+                    {
+                        title: "Negyedik Példa Stúdió – Hajfestés",
+                        url: "negyedikpelda.example",
+                        text: "Festés, melír és hajápolás."
+                    }
+                ],
+                ours: {
+                    title: "Minta Fodrászat – Frizura, ami hozzád illik",
+                    url: "mintafodraszat.example",
+                    text: "Női, férfi és gyerek hajvágás Budapesten. Foglalj időpontot online."
+                }
+            },
+            inquiry: {
+                cta: "Foglalj időpontot",
+                formTitle: "Időpontfoglalás",
+                name: "Név",
+                phone: "Telefonszám",
+                service: "Szolgáltatás",
+                serviceValue: "Női hajvágás",
+                time: "Időpont",
+                timeValue: "Kedd, 10:00",
+                send: "Foglalás",
+                notifyTitle: "Új időpontfoglalás érkezett",
+                notifyText: "Weboldal · most"
+            },
+            pricing: {
+                plan: "Landing oldal",
+                price: "149 990 Ft-tól",
+                duration: "1–4 hét",
+                demo: "Ingyenes demó 24 órán belül",
+                timelineTitle: "Ütemterv",
+                steps: [
+                    "1. hét: Tervezés",
+                    "2. hét: Fejlesztés",
+                    "Átadás"
+                ]
+            }
+        },
         faq: {
             tag: "GYAKORI KÉRDÉSEK",
-            pageTitle: "GYIK | AuraCode",
+            pageTitle: "GYIK – gyakori kérdések | AuraCode",
+            pageDescription: "Gyakori kérdések a weboldal készítésről, árakról, határidőkről és a támogatásról. Ha nem találod a választ, írj nekünk, 24 órán belül válaszolunk.",
             headlineStart: "Minden, amit",
             headlineAccent: "tudnod kell",
             subtitle: "Az oldalkészítésről egyszerűen",
@@ -288,10 +379,10 @@ export const content = {
             contactLink: "Írj nekünk és válaszolunk!",
         },
         contact: {
-            tag: "07 // KEZDJÜK EL",
+            tag: "04 // KEZDJÜK EL",
             headlineStart: "Kérj",
             headlineAccent: "egyedi ajánlatot",
-            subtitle: "Építsünk egy olyan oldalt, ami valóban a te cégedet képviseli.",
+            subtitle: "Mondd el, mit szeretnél elérni, és javaslunk hozzá megoldást.",
             title: "Írj nekünk",
             lead: "Ajánlatkérés kötelezettségek nélkül.",
             infoLabels: ["EMAIL", "TELEFON", "HELYSZÍN"],
@@ -302,6 +393,14 @@ export const content = {
                 email: "EMAIL *",
                 phone: "TELEFON",
                 message: "PROJEKT LEÍRÁSA *",
+                servicesLabel: "MELYIK SZOLGÁLTATÁS ÉRDEKEL?",
+                servicesOptions: [
+                    { value: "weboldal-keszites", label: "Weboldal / webshop" },
+                    { value: "hirdeteskezeles", label: "Hirdetéskezelés" },
+                    { value: "automatizacio", label: "Automatizáció" },
+                    { value: "egyedi-szoftver-crm", label: "Egyedi szoftver / CRM" },
+                    { value: "nem-tudom", label: "Még nem tudom" },
+                ],
                 namePlaceholder: "Teljes neved",
                 emailPlaceholder: "email@pelda.hu",
                 phonePlaceholder: "+36 XX XXX XXXX",
@@ -318,25 +417,25 @@ export const content = {
         },
         footer: {
             description:
-                "Prémium weboldalak kis- és középvállalkozások részére. Digitális partnerként dolgozunk a stratégiai tervezéstől a megvalósításon át a folyamatos fejlesztésig.",
+                "Digitális megoldások kis- és középvállalkozásoknak: weboldal, hirdetéskezelés, automatizáció és egyedi szoftver. Digitális partnerként dolgozunk a tervezéstől a folyamatos fejlesztésig.",
             tags: ["30 nap garancia", "Fix árak", "Magyar csapat"],
             columns: [
                 {
                     title: "Navigáció",
                     links: [
-                        { name: "Szolgáltatások", href: "/#services" },
-                        { name: "Folyamat", href: "/#process" },
+                        { name: "Főoldal", href: "/" },
+                        { name: "Sablonok", href: "/weboldal-keszites#templates" },
                         { name: "GYIK", href: "/gyik" },
-                        { name: "Kapcsolat", href: "/#contact" },
+                        { name: "Kapcsolat", href: "/kapcsolat" },
                     ],
                 },
                 {
                     title: "Szolgáltatások",
                     links: [
-                        { name: "Weboldal készítés", href: "/#services" },
-                        { name: "Webshop fejlesztés", href: "/#services" },
-                        { name: "SEO", href: "/#services" },
-                        { name: "Karbantartás", href: "/#services" },
+                        { name: "Weboldal készítés", href: "/weboldal-keszites" },
+                        { name: "Hirdetéskezelés", href: "/hirdeteskezeles" },
+                        { name: "Automatizáció", href: "/automatizacio" },
+                        { name: "Egyedi szoftver és CRM", href: "/egyedi-szoftver-crm" },
                     ],
                 },
             ],
@@ -355,41 +454,46 @@ export const content = {
 
     en: {
         meta: {
-            title: "AuraCode | Website Creation for Businesses",
+            title: "AuraCode | Digital solutions for businesses",
+            description: "Website creation, ad management, business automation and custom CRM development for small businesses. Fixed prices, clear process, free consultation.",
         },
         navbar: {
             links: [
-                { key: "services", name: "Services", href: "#services" },
-                { key: "templates", name: "Templates", href: "#templates" },
-                { key: "process", name: "Process", href: "#process" },
+                { key: "home", name: "Home", href: "/" },
                 { key: "faq", name: "FAQ", href: "/gyik" },
+                { key: "contact", name: "Contact", href: "/kapcsolat" },
             ],
+            servicesLabel: "Services",
+            servicesAll: "All services",
+            servicesAllDesc: "An overview of all four areas",
             cta: "Free consultation",
+            menuLabel: "Menu",
             languageLabel: "Language",
             langHu: "Hungarian",
             langEn: "English",
+            langDe: "German",
         },
         hero: {
-            headlineStart: "Professional website for your",
+            headlineStart: "Digital solutions for your",
             headlineAccent: "business's growth",
             subtitle:
-                "Premium websites for small and medium-sized businesses. Modern, SEO-optimized websites in 1-4 weeks, at a fixed price.",
+                "Websites, ad management, business automation and custom software for small and medium-sized businesses. One team, a clear process, fixed prices.",
             primaryCta: "Free consultation",
-            secondaryCta: "View services",
+            secondaryCta: "Our services",
         },
         approach: {
-            tag: "01 // OUR APPROACH",
-            headlineStart: "Most websites get built... then fail to become a real",
+            tag: "02 // OUR APPROACH",
+            headlineStart: "Most digital projects get built... then fail to become a real",
             headlineAccent: "business tool.",
             paragraphs: [
-                "Its pretty, but it does not consciously support customer acquisition.",
-                "Its modern, but not user-friendly.",
+                "It's pretty, but it does not consciously support customer acquisition.",
+                "It's modern, but it does not fit how the business actually runs.",
             ],
             painPointsTitle: "We have also seen:",
             painPoints: [
                 "digital solutions that do not fit real operations",
                 "projects where goals were never truly clear",
-                "sites that got delivered but had no growth direction",
+                "solutions that got delivered but had no growth direction",
             ],
             strategyStart: "That is why we decided to work with a",
             strategyAccent: "strategic approach",
@@ -405,18 +509,18 @@ export const content = {
             weBuild: "What we build for it",
             goalAnswers: [
                 {
-                    title: "A site that generates inquiries",
+                    title: "A system that generates inquiries",
                     points: [
-                        "Clear quote-request and contact points in every section",
-                        "Fast loading, so nobody leaves while waiting",
-                        "Trust-building elements: guarantee, process, response time",
+                        "A website with clear quote-request points",
+                        "Targeted ads that reach the right audience",
+                        "Tracking, so you see which channel brings customers",
                     ],
                 },
                 {
-                    title: "A sales-supporting experience",
+                    title: "A sales-supporting system",
                     points: [
                         "Clear presentation of products and services",
-                        "A simple purchase or booking path",
+                        "Customers, quotes and tasks in one place, in a CRM",
                         "Tracking, so you see what works and what does not",
                     ],
                 },
@@ -429,20 +533,20 @@ export const content = {
                     ],
                 },
             ],
-            partnerStart: "We do not think like classic web developers.",
+            partnerStart: "We do not think like a simple contractor.",
             partnerAccent: "We work as digital partners",
             partnerEnd: ", from strategic planning through delivery to continuous improvement.",
         },
         stats: {
-            tag: "02 // WHAT WE GUARANTEE",
+            tag: "03 // WHAT WE GUARANTEE",
             items: [
                 { value: 30, suffix: "", label: "Day Guarantee", description: "for every project" },
                 { value: 100, suffix: "%", label: "Mobile-Friendly", description: "on every screen size" },
             ],
-            tags: ["1-4 WEEKS", "FIXED PRICE", "RESULT GUARANTEE"],
+            tags: ["1-4 WEEKS", "FIXED PRICE", "FREE DEMO WITHIN 24 HOURS"],
         },
         services: {
-            tag: "03 // WHAT YOU GET FROM US",
+            tag: "04 // WEBSITES: WHAT YOU GET",
             headlineStart: "Not just a website, but a working",
             headlineAccent: "customer acquisition system",
             subtitle: "With every key element required for successful online growth.",
@@ -477,7 +581,7 @@ export const content = {
             ],
         },
         templates: {
-            tag: "04 // WEBSITE TEMPLATES",
+            tag: "05 // WEBSITE TEMPLATES",
             headlineStart: "Selectable",
             headlineAccent: "industry templates",
             subtitle: "These are starting points only. We can implement fully custom features and design.",
@@ -536,40 +640,40 @@ export const content = {
             ],
         },
         process: {
-            tag: "05 // HOW WE WORK",
+            tag: "03 // HOW WE WORK",
             headlineStart: "Transparent, fast,",
             headlineAccent: "predictable process",
             subtitle: "You always know where we are in the process",
             steps: [
                 {
                     number: "01",
-                    title: "Brief & Needs Assessment",
-                    description: "Discussing goals and competitors.",
+                    title: "Needs Assessment",
+                    description: "Discussing goals, current operations and options.",
                 },
                 {
                     number: "02",
-                    title: "Design & Wireframe",
-                    description: "Structure and visual concept.",
+                    title: "Planning",
+                    description: "Solution plan and detailed quote.",
                 },
                 {
                     number: "03",
-                    title: "Development",
-                    description: "Modern technology, secure and scalable.",
+                    title: "Implementation",
+                    description: "Development, setup and testing.",
                 },
                 {
                     number: "04",
                     title: "Delivery & Launch",
-                    description: "Technical setup and training.",
+                    description: "Launch, configuration and training.",
                 },
                 {
                     number: "05",
                     title: "Support",
-                    description: "30-day guarantee and maintenance.",
+                    description: "Tracking, fine-tuning and continuous improvement.",
                 },
             ],
         },
         pricing: {
-            tag: "06 // PRICING",
+            tag: "07 // WEBSITE PRICING",
             headlineStart: "Transparent prices,",
             headlineAccent: "no hidden costs",
             subtitle: "Pick the package that fits your business. Every price is a final gross amount.",
@@ -600,15 +704,99 @@ export const content = {
                 {
                     name: "Webshop",
                     subtitle: "Sell online with unlimited products",
-                    price: "from 299 990 HUF",
+                    price: "from 249 990 HUF",
                     includes: ["Unlimited products", "Cart and payment integration", "Responsive design", "Basic SEO", "Domain and hosting setup", "30-day guarantee"],
                     excludes: ["Product photography", "Product descriptions", "Custom shipping integration"],
                 },
             ],
         },
+        // Screen copy for the sticky device scenes (website service, problem block)
+        machineDemo: {
+            brand: "Sample Salon",
+            modern: {
+                nav: [
+                    "Services",
+                    "Prices",
+                    "Contact"
+                ],
+                title: "A haircut that suits you",
+                subtitle: "Women’s, men’s and kids’ haircuts in Budapest.",
+                cta: "Book an appointment",
+                cards: [
+                    {
+                        title: "Services",
+                        text: "Cut, colour, styling"
+                    },
+                    {
+                        title: "Prices",
+                        text: "Clear prices online"
+                    },
+                    {
+                        title: "Contact",
+                        text: "Write or call us"
+                    }
+                ]
+            },
+            search: {
+                query: "hairdresser budapest",
+                results: [
+                    {
+                        title: "First Sample Salon – Cut and colour",
+                        url: "firstsample.example",
+                        text: "Haircuts, colouring and styling downtown."
+                    },
+                    {
+                        title: "Second Sample Hairdresser – Women and men",
+                        url: "secondsample.example",
+                        text: "Women’s and men’s haircuts by appointment."
+                    },
+                    {
+                        title: "Third Sample Barber – Men’s haircuts",
+                        url: "thirdsample.example",
+                        text: "Classic men’s cuts and beard trims."
+                    },
+                    {
+                        title: "Fourth Sample Studio – Hair colouring",
+                        url: "fourthsample.example",
+                        text: "Colouring, highlights and hair care."
+                    }
+                ],
+                ours: {
+                    title: "Sample Salon – A haircut that suits you",
+                    url: "samplesalon.example",
+                    text: "Women’s, men’s and kids’ haircuts in Budapest. Book online."
+                }
+            },
+            inquiry: {
+                cta: "Book an appointment",
+                formTitle: "Appointment booking",
+                name: "Name",
+                phone: "Phone number",
+                service: "Service",
+                serviceValue: "Women’s haircut",
+                time: "Time",
+                timeValue: "Tuesday, 10:00",
+                send: "Book",
+                notifyTitle: "New booking received",
+                notifyText: "Website · just now"
+            },
+            pricing: {
+                plan: "Landing page",
+                price: "from 149 990 HUF",
+                duration: "1–4 weeks",
+                demo: "Free demo within 24 hours",
+                timelineTitle: "Timeline",
+                steps: [
+                    "Week 1: Planning",
+                    "Week 2: Development",
+                    "Handover"
+                ]
+            }
+        },
         faq: {
             tag: "FREQUENTLY ASKED QUESTIONS",
-            pageTitle: "FAQ | AuraCode",
+            pageTitle: "FAQ – frequently asked questions | AuraCode",
+            pageDescription: "Frequently asked questions about website creation, prices, deadlines and support. If you cannot find the answer, write to us and we reply within 24 hours.",
             headlineStart: "Everything you",
             headlineAccent: "need to know",
             subtitle: "Website creation made simple",
@@ -642,10 +830,10 @@ export const content = {
             contactLink: "Contact us and we will answer.",
         },
         contact: {
-            tag: "07 // LET'S GET STARTED",
+            tag: "04 // LET'S GET STARTED",
             headlineStart: "Request a",
             headlineAccent: "custom quote",
-            subtitle: "Lets build a website that truly represents your business.",
+            subtitle: "Tell us what you want to achieve, and we will suggest a solution.",
             title: "Get in touch",
             lead: "Request a quote without obligations.",
             infoLabels: ["EMAIL", "PHONE", "LOCATION"],
@@ -656,6 +844,14 @@ export const content = {
                 email: "EMAIL *",
                 phone: "PHONE",
                 message: "PROJECT DESCRIPTION *",
+                servicesLabel: "WHICH SERVICE ARE YOU INTERESTED IN?",
+                servicesOptions: [
+                    { value: "weboldal-keszites", label: "Website / webshop" },
+                    { value: "hirdeteskezeles", label: "Ad management" },
+                    { value: "automatizacio", label: "Automation" },
+                    { value: "egyedi-szoftver-crm", label: "Custom software / CRM" },
+                    { value: "nem-tudom", label: "Not sure yet" },
+                ],
                 namePlaceholder: "Your full name",
                 emailPlaceholder: "email@example.com",
                 phonePlaceholder: "+36 XX XXX XXXX",
@@ -672,25 +868,25 @@ export const content = {
         },
         footer: {
             description:
-                "Premium websites for small and medium-sized businesses. We work as a digital partner from strategy to implementation and continuous growth.",
+                "Digital solutions for small and medium-sized businesses: websites, ad management, automation and custom software. We work as a digital partner from planning to continuous improvement.",
             tags: ["30-day guarantee", "Fixed pricing", "Hungarian team"],
             columns: [
                 {
                     title: "Navigation",
                     links: [
-                        { name: "Services", href: "/#services" },
-                        { name: "Process", href: "/#process" },
+                        { name: "Home", href: "/" },
+                        { name: "Templates", href: "/weboldal-keszites#templates" },
                         { name: "FAQ", href: "/gyik" },
-                        { name: "Contact", href: "/#contact" },
+                        { name: "Contact", href: "/kapcsolat" },
                     ],
                 },
                 {
                     title: "Services",
                     links: [
-                        { name: "Website creation", href: "/#services" },
-                        { name: "Webshop development", href: "/#services" },
-                        { name: "SEO", href: "/#services" },
-                        { name: "Maintenance", href: "/#services" },
+                        { name: "Website creation", href: "/weboldal-keszites" },
+                        { name: "Ad management", href: "/hirdeteskezeles" },
+                        { name: "Automation", href: "/automatizacio" },
+                        { name: "Custom software & CRM", href: "/egyedi-szoftver-crm" },
                     ],
                 },
             ],
@@ -699,4 +895,5 @@ export const content = {
             terms: "T&C",
         },
     },
+    de,
 };

@@ -21,3 +21,6 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Generated image sources (large originals; optimised copies live in public/images)
+/assets-src

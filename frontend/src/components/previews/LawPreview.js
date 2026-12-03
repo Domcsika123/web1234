@@ -152,7 +152,7 @@ export const LawPreview = () => {
                     >
                         <div className="max-w-7xl mx-auto px-5 py-2.5 flex items-center justify-between">
                             <button
-                                onClick={() => { navigate('/'); setTimeout(() => document.getElementById('templates')?.scrollIntoView({ behavior: 'smooth' }), 100); }}
+                                onClick={() => navigate('/weboldal-keszites#templates')}
                                 className="flex items-center gap-2 font-semibold text-sm transition-colors"
                                 style={{ color: '#00FF00' }}
                             >

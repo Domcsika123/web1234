@@ -1,20 +1,32 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
+import { Link } from 'react-router-dom';
 import { ArrowRight, Check, X } from 'lucide-react';
 import { REVEAL_IN_VIEW, SectionHeader, revealMotion } from './fx';
+import { GlowField, Parallax } from './motion/scroll';
 
 const scrollToContact = () => {
   const el = document.querySelector('#contact');
   if (el) el.scrollIntoView({ behavior: 'smooth' });
 };
 
-const PlanCard = ({ plan, content, index, inView }) => (
+// On the home page the CTA scrolls to #contact; elsewhere it links to /kapcsolat.
+const PlanCta = ({ contactHref, className, children, ...rest }) =>
+  contactHref ? (
+    <Link to={contactHref} className={className} {...rest}>{children}</Link>
+  ) : (
+    <button type="button" onClick={scrollToContact} className={className} {...rest}>{children}</button>
+  );
+
+/* Inside the dark island: the featured plan is a raised light card with a
+   coral rim and glow; the others are glass panels that drift slightly. */
+const PlanCard = ({ plan, content, index, inView, contactHref }) => (
   <motion.article
     {...revealMotion(inView, 0.15 + index * 0.06)}
-    className={`relative flex flex-col rounded-2xl bg-surface p-7 lg:p-8 ${
+    className={`relative flex h-full flex-col rounded-[24px] p-7 lg:p-8 ${
       plan.featured
-        ? 'border-2 border-accent shadow-xl shadow-primary/10 lg:-my-4 lg:py-12'
-        : 'border border-line'
+        ? 'theme-light bg-canvas text-fg ring-2 ring-accent shadow-[0_40px_90px_-30px_rgb(var(--color-accent-rgb)/0.55)] lg:-my-6 lg:py-12'
+        : 'border border-fg/10 bg-fg/[0.05] text-fg backdrop-blur-sm'
     }`}
     data-testid={`pricing-card-${index}`}
   >
@@ -61,27 +73,27 @@ const PlanCard = ({ plan, content, index, inView }) => (
     </ul>
 
     <div className="mt-auto pt-8">
-      <button
-        type="button"
-        onClick={scrollToContact}
+      <PlanCta
+        contactHref={contactHref}
         className={`${plan.featured ? 'btn-primary' : 'btn-secondary'} group flex w-full items-center justify-center gap-2`}
         data-testid={`pricing-cta-${index}`}
       >
         {content.cta}
         <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-      </button>
+      </PlanCta>
     </div>
   </motion.article>
 );
 
-export const Pricing = ({ content }) => {
+export const Pricing = ({ content, id = 'pricing', contactHref }) => {
   const [ref, inView] = useInView(REVEAL_IN_VIEW);
+  const customClass = 'font-medium text-hot underline underline-offset-4 decoration-1 hover:decoration-2';
 
   return (
     <section
-      id="pricing"
+      id={id}
       ref={ref}
-      className="theme-light bg-canvas text-fg relative py-24 lg:py-32 overflow-hidden"
+      className="theme-light bg-canvas text-fg relative py-24 lg:py-32 overflow-hidden scroll-mt-20"
       data-testid="pricing-section"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
@@ -94,11 +106,17 @@ export const Pricing = ({ content }) => {
           testId="pricing-headline"
         />
 
-        <div className="mt-16 lg:mt-20 grid gap-8 lg:grid-cols-3 lg:gap-6 lg:items-stretch max-w-md mx-auto lg:max-w-none">
-          {content.plans.map((plan, index) => (
-            <PlanCard key={plan.name} plan={plan} content={content} index={index} inView={inView} />
-          ))}
-        </div>
+        <motion.div {...revealMotion(inView, 0.1)} className="island theme-dark mt-16 text-fg lg:mt-20">
+          <GlowField tone="coral" strength={1.1} />
+          <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
+          <div className="relative mx-auto grid max-w-md gap-8 px-5 py-12 sm:px-8 lg:max-w-none lg:grid-cols-3 lg:items-stretch lg:gap-6 lg:px-10 lg:py-16">
+            {content.plans.map((plan, index) => (
+              <Parallax key={plan.name} distance={plan.featured ? 0 : 22} className="h-full">
+                <PlanCard plan={plan} content={content} index={index} inView={inView} contactHref={contactHref} />
+              </Parallax>
+            ))}
+          </div>
+        </motion.div>
 
         <motion.div
           {...revealMotion(inView, 0.35)}
@@ -106,13 +124,15 @@ export const Pricing = ({ content }) => {
         >
           <p className="text-fg-2">
             {content.customStart}{' '}
-            <a
-              href="#contact"
-              className="font-medium text-hot underline underline-offset-4 decoration-1 hover:decoration-2"
-              data-testid="pricing-custom-link"
-            >
-              {content.customLink}
-            </a>
+            {contactHref ? (
+              <Link to={contactHref} className={customClass} data-testid="pricing-custom-link">
+                {content.customLink}
+              </Link>
+            ) : (
+              <a href="#contact" className={customClass} data-testid="pricing-custom-link">
+                {content.customLink}
+              </a>
+            )}
           </p>
           <p className="mt-4 text-xs text-fg-3 max-w-xl mx-auto">{content.vatNote}</p>
         </motion.div>

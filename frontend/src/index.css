@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&family=DM+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap');
+/* Fonts are loaded once, by the <link> in public/index.html */
 
 @tailwind base;
 @tailwind components;
@@ -310,6 +310,13 @@ h6 {
 .text-headline {
   font-size: clamp(1.75rem, 5vw, 3rem);
   line-height: 1.2;
+}
+
+/* Subpage hero H1: between display and headline, so long Hungarian
+   service names fit a half-width column */
+.text-display-sm {
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  line-height: 1.1;
 }
 
 /* Custom focus styles */

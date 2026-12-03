@@ -6,7 +6,7 @@ import { REVEAL_IN_VIEW, SectionHeader, revealOnView } from './fx';
 
 const stepIcons = [MessageSquare, PenTool, Code, Rocket, HeartHandshake];
 
-export const Process = ({ content }) => {
+export const Process = ({ content, id = 'process', theme = 'dark' }) => {
   const [headRef, inView] = useInView(REVEAL_IN_VIEW);
   const listRef = useRef(null);
   const [active, setActive] = useState(0);
@@ -21,7 +21,7 @@ export const Process = ({ content }) => {
   });
 
   return (
-    <section id="process" className="theme-dark bg-canvas text-fg relative pt-24 pb-8 lg:py-36" data-testid="process-section">
+    <section id={id} className={`theme-${theme} bg-canvas text-fg relative pt-24 pb-8 lg:py-36`} data-testid="process-section">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-canvas to-transparent" />
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         <div className="grid lg:grid-cols-[0.85fr_1.15fr] gap-12 lg:gap-20">
