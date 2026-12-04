@@ -27,7 +27,7 @@ export const ServicesPage = () => {
   return (
     <SectionTotal.Provider value="03">
       <Seo title={ui.meta.title} description={ui.meta.description} path="/szolgaltatasok" lang={lang} />
-      <SiteLayout scatter="services">
+      <SiteLayout>
         <JsonLd
           data={[
             breadcrumbSchema(crumbs),
@@ -74,7 +74,7 @@ export const ContactPage = () => {
   return (
     <>
       <Seo title={ui.meta.title} description={ui.meta.description} path="/kapcsolat" lang={lang} />
-      <SiteLayout scatter="contact">
+      <SiteLayout>
         <JsonLd data={breadcrumbSchema(crumbs)} />
         <PageHero crumbs={crumbs} titleStart={ui.titleStart} titleAccent={ui.titleAccent} />
         <Contact content={{ ...copy.contact, tag: renumberTag(copy.contact.tag) }} />
@@ -93,7 +93,7 @@ export const FaqPage = () => {
   return (
     <>
       <Seo title={copy.faq.pageTitle} description={copy.faq.pageDescription} path="/gyik" lang={lang} />
-      <SiteLayout scatter="faq">
+      <SiteLayout>
         <JsonLd data={[faqSchema(copy.faq.items), breadcrumbSchema(crumbs)]} />
         <FAQ content={copy.faq} asPage />
         <Contact content={{ ...copy.contact, tag: renumberTag(copy.contact.tag) }} />

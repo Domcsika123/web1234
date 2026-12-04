@@ -53,7 +53,7 @@ export const ServicePage = ({ slug }) => {
         image={images.og || undefined}
         lang={lang}
       />
-      <SiteLayout scatter={slug}>
+      <SiteLayout>
         <JsonLd
           data={[
             serviceSchema({

@@ -3,13 +3,13 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } fr
 import { useInView } from 'react-intersection-observer';
 import { ArrowRight, Check, Target, TrendingUp, Wrench } from 'lucide-react';
 import { REVEAL_IN_VIEW, SectionTag, revealMotion, revealHeading } from './fx';
-import { GOAL_PREVIEWS } from './service/MiniScenes';
+import { GOAL_IMAGES } from '../seo/images';
 import { GlowField, Parallax } from './motion/scroll';
 
 const goalIcons = [Target, TrendingUp, Wrench];
 const TAB_MS = 6500;
 
-/* Goal tabs with an illustrated preview. The active tab carries a progress
+/* Goal tabs with an answer panel (optional photo per tab). The active tab carries a progress
    bar and advances on its own; hovering or focusing the tabs pauses it.
    No auto-advance under reduced motion. */
 const GoalSelector = ({ content, inView }) => {
@@ -18,7 +18,8 @@ const GoalSelector = ({ content, inView }) => {
   const reduce = useReducedMotion();
   const answer = content.goalAnswers[active];
   const ActiveIcon = goalIcons[active] || Target;
-  const Preview = GOAL_PREVIEWS[active] || GOAL_PREVIEWS[0];
+  const photo = GOAL_IMAGES[active];
+  const hasPhotos = GOAL_IMAGES.some(Boolean);
   const auto = !reduce;
   const paused = hold || !inView;
   const next = () => setActive((i) => (i + 1) % content.goals.length);
@@ -68,25 +69,35 @@ const GoalSelector = ({ content, inView }) => {
         })}
       </div>
 
-      <Parallax distance={24}>
-        <div role="tabpanel" className="theme-dark relative overflow-hidden rounded-[28px] bg-canvas text-fg shadow-[0_40px_80px_-40px_rgb(var(--color-primary-dark-rgb)/0.7)]">
+      <Parallax distance={24} className="h-full">
+        <div role="tabpanel" className="theme-dark relative h-full overflow-hidden rounded-[28px] bg-canvas text-fg shadow-[0_40px_80px_-40px_rgb(var(--color-primary-dark-rgb)/0.7)]">
           <GlowField tone="coral" strength={0.9} />
           <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
-          <div className="relative grid gap-6 p-6 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-8 lg:p-8">
-            <div className="relative h-52 lg:h-64">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={active}
-                  initial={{ opacity: 0, scale: 0.96, y: 10 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.98, y: -8 }}
-                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute inset-0"
-                >
-                  <Preview />
-                </motion.div>
-              </AnimatePresence>
-            </div>
+          <div className={`relative grid h-full gap-6 p-6 lg:items-center lg:gap-8 lg:p-10 ${hasPhotos ? 'lg:grid-cols-[1.05fr_1fr]' : ''}`}>
+            {hasPhotos && (
+              <div className="relative h-52 overflow-hidden rounded-2xl lg:h-64">
+                <AnimatePresence mode="wait">
+                  {photo && (
+                    <motion.img
+                      key={active}
+                      src={photo.src}
+                      srcSet={photo.srcSet}
+                      sizes="(min-width: 1024px) 420px, 100vw"
+                      width={photo.width}
+                      height={photo.height}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.35 }}
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
+                  )}
+                </AnimatePresence>
+              </div>
+            )}
             <AnimatePresence mode="wait">
               <motion.div
                 key={active}

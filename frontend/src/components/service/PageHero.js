@@ -4,9 +4,8 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import { RevealWords, introMotion } from '../fx';
 import { useLang } from '../../i18n/LangContext';
-import { SERVICE_ICONS, OFFER_ICONS } from './serviceIcons';
 import { isSmallScreen } from '../motion/scroll';
-import { CTA_IMAGE, HERO_LAYERS } from '../../seo/images';
+import { CTA_IMAGE } from '../../seo/images';
 
 /* Dark hero background: same grid + floating particles as the home hero */
 export const HeroBackdrop = ({ count = 24, faint = false }) => {
@@ -53,18 +52,10 @@ const usePointerParallax = () => {
   return [sx, sy];
 };
 
-/* Text-free floating UI fragments (desktop only) */
-const FloatCard = ({ className, delay = 0, children }) => (
-  <div className={`ambient-float absolute hidden rounded-2xl border border-fg/10 bg-fg/[0.06] p-3 shadow-[0_20px_40px_-24px_rgb(0_0_0/0.6)] backdrop-blur-sm lg:block ${className}`} style={{ animationDelay: `${delay}s` }}>
-    {children}
-  </div>
-);
-const Line = ({ w, hot }) => <span className={`block h-1.5 rounded-full ${hot ? 'bg-accent' : 'bg-fg/25'}`} style={{ width: w }} />;
-
 /* Layered hero background. Each layer moves at its own speed with scroll and
-   a little with the pointer: light pools (slow), grid + particles (medium),
-   floating fragments / 3D objects (fast). Static under reduced motion. */
-export const HeroLayers = ({ variant = 'page', particles = 24, floats = false, faint = false }) => {
+   a little with the pointer: light pools (slow), grid + particles (medium).
+   Static under reduced motion. */
+export const HeroLayers = ({ particles = 24, faint = false }) => {
   const ref = useRef(null);
   const reduce = useReducedMotion();
   const k = reduce ? 0 : isSmallScreen() ? 0.4 : 1;
@@ -72,12 +63,8 @@ export const HeroLayers = ({ variant = 'page', particles = 24, floats = false, f
   const [px, py] = usePointerParallax();
   const slowY = useTransform(scrollYProgress, [0, 1], [0, 160 * k]);
   const midY = useTransform(scrollYProgress, [0, 1], [0, 80 * k]);
-  const fastY = useTransform(scrollYProgress, [0, 1], [0, -140 * k]);
   const poolX = useTransform(px, [-1, 1], [-18 * k, 18 * k]);
   const poolY = useTransform(py, [-1, 1], [-12 * k, 12 * k]);
-  const nearX = useTransform(px, [-1, 1], [-40 * k, 40 * k]);
-  const nearY = useTransform(py, [-1, 1], [-28 * k, 28 * k]);
-  const isHome = variant === 'home';
 
   return (
     <div ref={ref} aria-hidden="true" className="hero-layers pointer-events-none absolute inset-0 overflow-hidden">
@@ -90,49 +77,6 @@ export const HeroLayers = ({ variant = 'page', particles = 24, floats = false, f
       </motion.div>
       <motion.div style={{ y: midY }} className="absolute inset-x-0 -top-28 bottom-0">
         <HeroBackdrop count={particles} faint={faint} />
-      </motion.div>
-      <motion.div style={{ y: fastY }} className="absolute inset-0">
-        <motion.div style={{ x: nearX, y: nearY }} className="absolute inset-0">
-          {isHome ? (
-            <>
-              <img
-                src={HERO_LAYERS.hexagons.srcSet.split(' ')[0]}
-                width={400}
-                height={400}
-                alt=""
-                decoding="async"
-                fetchpriority="low"
-                className="ambient-float absolute bottom-[4%] right-[34%] hidden w-[220px] opacity-90 lg:block xl:w-[260px]"
-              />
-              <img
-                src={HERO_LAYERS.orb.srcSet.split(' ')[0]}
-                width={300}
-                height={300}
-                alt=""
-                decoding="async"
-                fetchpriority="low"
-                className="ambient-float absolute right-[3%] top-[12%] hidden w-[150px] opacity-90 lg:block xl:w-[180px]"
-                style={{ animationDelay: '-4s' }}
-              />
-            </>
-          ) : floats && (
-            <>
-              <FloatCard className="right-[6%] top-[22%] w-44" delay={-2}>
-                <div className="flex items-center gap-2">
-                  <span className="h-6 w-6 rounded-lg bg-accent/80" />
-                  <span className="flex flex-1 flex-col gap-1.5"><Line w="80%" /><Line w="50%" /></span>
-                </div>
-              </FloatCard>
-              <FloatCard className="bottom-[16%] right-[16%] w-36" delay={-5}>
-                <div className="flex h-10 items-end gap-1">
-                  {[0.4, 0.65, 0.5, 0.85, 1].map((h, i) => (
-                    <span key={i} className={`flex-1 rounded-sm ${i === 4 ? 'bg-accent' : 'bg-fg/25'}`} style={{ height: `${h * 100}%` }} />
-                  ))}
-                </div>
-              </FloatCard>
-            </>
-          )}
-        </motion.div>
       </motion.div>
     </div>
   );
@@ -236,7 +180,7 @@ const HeroTitle = ({ start, accent }) => (
 /* Compact dark header for /szolgaltatasok, /kapcsolat and the 404 page */
 export const PageHero = ({ crumbs, titleStart, titleAccent, subtitle, children }) => (
   <section className="theme-dark relative overflow-hidden noise-overlay bg-canvas text-fg">
-    <HeroImageBackdrop image={CTA_IMAGE} />
+    {CTA_IMAGE && <HeroImageBackdrop image={CTA_IMAGE} />}
     <HeroLayers />
     <div className="relative max-w-7xl mx-auto px-6 lg:px-12 pt-32 pb-16 lg:pt-44 lg:pb-24">
       <div className="max-w-3xl">
@@ -253,29 +197,6 @@ export const PageHero = ({ crumbs, titleStart, titleAccent, subtitle, children }
     </div>
   </section>
 );
-
-/* Visual shown until a generated hero image exists: the service icon inside
-   the same orbit rings as the home hero cube */
-const IconVisual = ({ slug }) => {
-  const Icon = SERVICE_ICONS[slug];
-  return (
-    <div className="relative mx-auto flex aspect-[16/9] w-full max-w-xl items-center justify-center" aria-hidden="true">
-      <motion.div
-        className="absolute h-[260px] w-[260px] rounded-full border border-tone/20"
-        animate={{ rotate: 360 }}
-        transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-      />
-      <motion.div
-        className="absolute h-[320px] w-[320px] rounded-full border border-tone/10"
-        animate={{ rotate: -360 }}
-        transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
-      />
-      <div className="flex h-28 w-28 items-center justify-center rounded-3xl border border-line bg-fg/[0.03]">
-        <Icon className="h-12 w-12 text-tone" strokeWidth={1.5} />
-      </div>
-    </div>
-  );
-};
 
 /* Prominent hero video (pages with a hero video, now: weboldal-keszites):
    a large, fully visible 16:9 clip beside the text on desktop and full-bleed
@@ -329,10 +250,10 @@ export const ServiceHero = ({ slug, service, image, video, crumbs }) => {
       <div className={`relative max-w-7xl mx-auto px-6 lg:px-12 lg:pt-44 lg:pb-24 ${video ? 'pt-24 pb-6' : 'pt-32 pb-16'}`}>
         <div
           className={`grid items-center gap-12 lg:gap-16 ${
-            video ? 'gap-4 lg:grid-cols-[0.85fr_1.15fr] lg:gap-8' : image ? 'lg:min-h-[52svh]' : 'lg:grid-cols-[1.05fr_1fr]'
+            video ? 'gap-4 lg:grid-cols-[0.85fr_1.15fr] lg:gap-8' : image ? 'lg:min-h-[52svh]' : ''
           }`}
         >
-          <div className={image && !video ? 'max-w-2xl' : 'relative z-10'}>
+          <div className={image && !video ? 'max-w-2xl' : 'relative z-10 max-w-3xl'}>
             <Breadcrumb crumbs={crumbs} />
             <HeroTitle start={hero.titleStart} accent={hero.titleAccent} />
 
@@ -370,11 +291,6 @@ export const ServiceHero = ({ slug, service, image, video, crumbs }) => {
 
           {video && <HeroVideo video={video} />}
 
-          {!image && (
-            <motion.div {...introMotion(0.3, { opacity: 0, scale: 0.96 }, 0.8)} className="relative">
-              <IconVisual slug={slug} />
-            </motion.div>
-          )}
         </div>
 
       </div>

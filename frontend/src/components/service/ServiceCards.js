@@ -6,7 +6,7 @@ import { REVEAL_IN_VIEW, SectionHeader, revealMotion } from '../fx';
 import { useLang } from '../../i18n/LangContext';
 import { SERVICE_SLUGS } from '../../i18n/services';
 import { SERVICE_ICONS } from './serviceIcons';
-import { SERVICE_SCENES } from './MiniScenes';
+import { SERVICE_CARD_IMAGES } from '../../seo/images';
 import { Parallax } from '../motion/scroll';
 
 /* Bento layout for the four services: the wide cells alternate sides
@@ -31,13 +31,12 @@ const trackPointer = (e) => {
 
 const ServiceCard = ({ slug, index, dark, span, withBullets, sectionInView }) => {
   const { svc } = useLang();
-  const [ref, inView] = useInView({ triggerOnce: true, rootMargin: '-60px' });
   const item = svc.items[slug];
   const Icon = SERVICE_ICONS[slug];
-  const Scene = SERVICE_SCENES[slug];
+  const photo = SERVICE_CARD_IMAGES[slug];
 
   return (
-    <motion.li ref={ref} {...revealMotion(sectionInView, 0.12 + index * 0.07)} className={`${span} sm:col-span-1`}>
+    <motion.li {...revealMotion(sectionInView, 0.12 + index * 0.07)} className={`${span} sm:col-span-1`}>
       <Parallax distance={DRIFT[index % DRIFT.length]} className="h-full">
         <Link
           to={`/${slug}`}
@@ -53,13 +52,21 @@ const ServiceCard = ({ slug, index, dark, span, withBullets, sectionInView }) =>
               className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_70%_at_85%_0%,rgb(var(--color-secondary-rgb)/0.45),transparent_60%)]"
             />
           )}
-          <div
-            className={`relative h-48 border-b lg:h-56 ${
-              dark ? 'border-fg/10 grid-bg' : 'border-line bg-secondary-soft/60 dot-bg'
-            }`}
-          >
-            <Scene inView={inView} />
-          </div>
+          {photo && (
+            <div className={`relative h-48 overflow-hidden border-b lg:h-56 ${dark ? 'border-fg/10' : 'border-line'}`}>
+              <img
+                src={photo.src}
+                srcSet={photo.srcSet}
+                sizes="(min-width: 1024px) 560px, 100vw"
+                width={photo.width}
+                height={photo.height}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              />
+            </div>
+          )}
           <div className="relative z-[2] flex flex-1 flex-col p-7 lg:p-8">
             <div className="flex items-center gap-3">
               <span className={`flex h-10 w-10 items-center justify-center rounded-xl ${dark ? 'bg-fg/10' : 'bg-secondary-soft'}`}>

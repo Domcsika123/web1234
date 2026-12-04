@@ -7,12 +7,8 @@ import { REVEAL_IN_VIEW, SectionHeader, revealMotion, revealOnView } from '../fx
 import { useLang } from '../../i18n/LangContext';
 import { AUDIENCE_ICONS, DELIVERABLE_ICONS, OFFER_ICONS } from './serviceIcons';
 import { FanDeliverables } from './FanDeliverables';
-import { ProblemMachine } from './ProblemMachine';
 import { GlowField, Parallax, useMotionScale, useParallax } from '../motion/scroll';
 import { CTA_IMAGE } from '../../seo/images';
-
-// Services whose problem block is the sticky device (others: before/after rows)
-const MACHINE_SLUGS = ['weboldal-keszites'];
 
 const Header = ({ content, inView, testId, align }) => (
   <SectionHeader
@@ -95,21 +91,16 @@ export const ProblemSolution = ({ slug, content }) => {
   const { svc } = useLang();
   const [ref, inView] = useInView(REVEAL_IN_VIEW);
   const labels = { problem: svc.ui.problem, solution: svc.ui.solution };
-  const machine = MACHINE_SLUGS.includes(slug);
   return (
     <section ref={ref} className="theme-light relative bg-canvas text-fg py-24 lg:py-32" data-testid="service-problems">
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[480px] dot-bg fade-mask-y opacity-70" />
       <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
         <Header content={content} inView={inView} testId="service-problems-headline" />
-        {machine ? (
-          <ProblemMachine items={content.items} />
-        ) : (
-          <ul className="mx-auto mt-14 flex max-w-6xl flex-col gap-5 lg:mt-16 lg:gap-6">
+        <ul className="mx-auto mt-14 flex max-w-6xl flex-col gap-5 lg:mt-16 lg:gap-6">
             {content.items.map((item, i) => (
               <BeforeAfterRow key={item.problem} item={item} labels={labels} index={i} />
             ))}
           </ul>
-        )}
       </div>
     </section>
   );
@@ -363,7 +354,7 @@ export const ClosingCta = ({ content, href }) => {
     <section ref={ref} className="theme-light bg-canvas py-16 lg:py-24" data-testid="closing-cta">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
         <motion.div style={{ scale: panelScale }} className="island theme-dark text-fg">
-          <motion.img
+          {CTA_IMAGE && <motion.img
             style={{ y: bgY, scale: 1.18 }}
             src={CTA_IMAGE.src}
             srcSet={CTA_IMAGE.srcSet}
@@ -374,7 +365,7 @@ export const ClosingCta = ({ content, href }) => {
             loading="lazy"
             decoding="async"
             className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-80"
-          />
+          />}
           <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_80%_at_50%_45%,rgb(var(--color-primary-rgb)/0.85),rgb(var(--color-primary-rgb)/0.35)_70%,transparent)]" />
           <motion.div {...revealOnView()} className="relative mx-auto max-w-3xl px-6 py-20 text-center lg:py-28">
             <h2 className="text-headline font-bold">

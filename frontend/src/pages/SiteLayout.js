@@ -1,16 +1,13 @@
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 import { useLang } from '../i18n/LangContext';
-import { ScatterLayer } from '../components/motion/Scatter';
 
-// scatter: which set of page-relevant shapes floats in the side gutters (subpages)
-export const SiteLayout = ({ children, scatter }) => {
+export const SiteLayout = ({ children }) => {
   const { copy } = useLang();
   return (
     <div className="App bg-canvas min-h-screen">
       <Navbar />
       <main className="relative">
-        {scatter && <ScatterLayer variant={scatter} />}
         {children}
       </main>
       <Footer content={copy.footer} />
