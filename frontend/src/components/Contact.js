@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { useSearchParams } from 'react-router-dom';
-import { Send, CheckCircle, Check } from 'lucide-react';
+import { ArrowUpRight, Send, CheckCircle, Check } from 'lucide-react';
 import { LegalModal } from './LegalModal';
 import { REVEAL_IN_VIEW, SectionTag, revealMotion, revealHeading } from './fx';
 import { GlowField, Parallax } from './motion/scroll';
@@ -116,8 +116,8 @@ export const Contact = ({ content }) => {
         <div className="grid items-start gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-8">
           {/* Contact Info: dark teal panel with a drifting glow */}
           {/* lg: the card stretches to the form's height, and the picture fills
-              the free space between the contact rows and the badges (so the
-              section doesn't grow); below lg it sits there at up to 320 px */}
+              the free space below the contact rows (so the
+              section does not grow); below lg it sits there at up to 420 px */}
           <motion.div {...revealMotion(inView, 0.08)} className="lg:sticky lg:top-28 lg:self-stretch">
            <Parallax distance={18} className="lg:h-full">
             <div className="island theme-dark p-7 text-fg sm:p-9 lg:flex lg:h-full lg:flex-col lg:p-10">
@@ -129,56 +129,62 @@ export const Contact = ({ content }) => {
               {content.lead}
             </p>
 
-            <div className="divide-y divide-line mb-6">
-              {contactInfo.map((info, index) => (
-                <motion.div
-                  key={index}
-                  {...revealMotion(inView, 0.14 + index * 0.05)}
-                  className="py-5"
-                  data-testid={`contact-info-${index}`}
-                >
-                  <div>
-                    <p className="font-mono text-xs text-fg-3 mb-1">{info.label}</p>
-                    {info.href ? (
-                      <a
-                        href={info.href}
-                        className="text-fg underline-offset-4 hover:text-link-hover hover:underline transition-colors"
+            {/* Contact details as a compact spec sheet: label column + value.
+                Email and phone rows are whole links: the value turns coral and
+                the arrow nudges on hover. */}
+            <ul className="border-y border-line/70">
+              {contactInfo.map((info, index) => {
+                const Row = info.href ? 'a' : 'div';
+                return (
+                  <motion.li
+                    key={index}
+                    {...revealMotion(inView, 0.14 + index * 0.05)}
+                    className="border-b border-line/70 last:border-b-0"
+                    data-testid={`contact-info-${index}`}
+                  >
+                    <Row
+                      {...(info.href ? { href: info.href } : {})}
+                      className={`group -mx-3 grid grid-cols-[4.5rem_minmax(0,1fr)_1rem] items-center sm:grid-cols-[5.25rem_minmax(0,1fr)_1rem] gap-3 rounded-xl px-3 py-4 sm:gap-4 ${
+                        info.href
+                          ? 'transition-colors duration-200 hover:bg-fg/[0.05] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent'
+                          : ''
+                      }`}
+                    >
+                      <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-fg-3">{info.label}</span>
+                      <span
+                        className={`break-words text-base font-semibold tracking-tight text-fg sm:text-lg ${
+                          info.href ? 'transition-colors duration-200 group-hover:text-hot' : ''
+                        }`}
                       >
                         {info.value}
-                      </a>
-                    ) : (
-                      <p className="text-fg">{info.value}</p>
-                    )}
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+                      </span>
+                      {info.href && (
+                        <ArrowUpRight
+                          aria-hidden="true"
+                          className="h-4 w-4 text-fg-3 transition-[transform,color] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-hot"
+                        />
+                      )}
+                    </Row>
+                  </motion.li>
+                );
+              })}
+            </ul>
 
-            <div className="relative mb-6 flex justify-center lg:min-h-[180px] lg:flex-1">
+            {/* the chat mockup takes the rest of the card, bleeding a little
+                into the side and bottom padding */}
+            <div className="relative -mx-2 mt-6 flex justify-center sm:-mx-4 lg:-mx-6 lg:-mb-4 lg:mt-4 lg:min-h-[240px] lg:flex-1">
               <img
                 src="/images/kapcsolat-kep.webp"
                 srcSet="/images/kapcsolat-kep-600.webp 600w, /images/kapcsolat-kep.webp 1200w"
-                sizes="(max-width: 1024px) 80vw, 480px"
+                sizes="(max-width: 1024px) 90vw, 480px"
                 width="1200"
                 height="1096"
                 alt={content.imageAlt}
                 loading="lazy"
                 decoding="async"
-                className="block h-auto w-full max-w-[320px] lg:absolute lg:inset-0 lg:m-auto lg:h-full lg:max-w-[480px] lg:object-contain"
+                className="block h-auto w-full max-w-[420px] lg:absolute lg:inset-0 lg:m-auto lg:h-full lg:max-w-none lg:object-contain"
                 data-testid="contact-image"
               />
-            </div>
-
-            {/* Trust indicators */}
-            <div className="flex flex-wrap gap-3 text-sm text-fg-2">
-              <div className="flex items-center gap-2 rounded-full border border-fg/10 bg-fg/[0.05] px-3.5 py-2">
-                <CheckCircle className="w-4 h-4 text-hot" />
-                <span>{content.trust[0]}</span>
-              </div>
-              <div className="flex items-center gap-2 rounded-full border border-fg/10 bg-fg/[0.05] px-3.5 py-2">
-                <CheckCircle className="w-4 h-4 text-hot" />
-                <span>{content.trust[1]}</span>
-              </div>
             </div>
             </div>
             </div>

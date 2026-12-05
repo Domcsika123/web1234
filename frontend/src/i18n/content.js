@@ -397,7 +397,6 @@ export const content = {
             infoLabels: ["EMAIL", "TELEFON", "HELYSZÍN"],
             location: "Budapest, Magyarország",
             imageAlt: "Üzenetváltás egy ügyféllel: holnap küldjük az ingyenes demó oldalt, válasz 24 órán belül",
-            trust: ["Nincs kötelezettség", "24 órán belül válaszolunk"],
             form: {
                 name: "NÉV *",
                 email: "EMAIL *",
@@ -874,7 +873,6 @@ export const content = {
             infoLabels: ["EMAIL", "PHONE", "LOCATION"],
             location: "Budapest, Hungary",
             imageAlt: "Message exchange with a client: free demo site sent tomorrow, reply within 24 hours",
-            trust: ["No obligations", "We reply within 24 hours"],
             form: {
                 name: "NAME *",
                 email: "EMAIL *",

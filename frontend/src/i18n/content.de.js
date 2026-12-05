@@ -395,7 +395,6 @@ export const de = {
         infoLabels: ["E-MAIL", "TELEFON", "STANDORT"],
         location: "Budapest, Ungarn",
         imageAlt: "Nachrichtenverlauf mit einem Kunden: kostenlose Demo-Seite morgen, Antwort innerhalb von 24 Stunden",
-        trust: ["Keine Verpflichtung", "Antwort innerhalb von 24 Stunden"],
         form: {
             name: "NAME *",
             email: "E-MAIL *",
