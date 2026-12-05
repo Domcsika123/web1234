@@ -9,6 +9,7 @@ import { SERVICE_SLUGS } from "./i18n/services";
 import { HomePage } from "./pages/HomePage";
 import { ServicePage } from "./pages/ServicePage";
 import { ContactPage, FaqPage, NotFoundPage } from "./pages/OtherPages";
+import { ConsentBanner } from "./components/ConsentBanner";
 
 // Template previews are large and rarely visited: load them on demand.
 const preview = (name) =>
@@ -66,6 +67,8 @@ function App() {
       <LangProvider>
         <BrowserRouter>
           <ScrollManager />
+          {/* first in the DOM so keyboard users reach it early; it is fixed-positioned */}
+          <ConsentBanner />
           <Suspense fallback={<div className="bg-canvas min-h-screen" />}>
             <Routes>
               <Route path="/" element={<HomePage />} />

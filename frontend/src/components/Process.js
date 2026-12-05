@@ -1,10 +1,8 @@
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { MessageSquare, PenTool, Code, Rocket, HeartHandshake } from 'lucide-react';
 import { REVEAL_IN_VIEW, SectionHeader, revealOnView } from './fx';
 
-const stepIcons = [MessageSquare, PenTool, Code, Rocket, HeartHandshake];
 
 export const Process = ({ content, id = 'process', theme = 'dark' }) => {
   const [headRef, inView] = useInView(REVEAL_IN_VIEW);
@@ -80,7 +78,6 @@ export const Process = ({ content, id = 'process', theme = 'dark' }) => {
 
             <div className="space-y-6 lg:space-y-10">
               {steps.map((step, index) => {
-                const Icon = stepIcons[index] || MessageSquare;
                 const reached = index <= active;
                 const isActive = index === active;
                 return (
@@ -92,16 +89,14 @@ export const Process = ({ content, id = 'process', theme = 'dark' }) => {
                   >
                     <div className="relative z-10 flex-shrink-0">
                       <div
-                        className={`flex h-14 w-14 items-center justify-center rounded-2xl border-2 transition-[background-color,border-color,color] duration-500 ${
+                        className={`mx-[18px] mt-5 h-5 w-5 rounded-full border-2 transition-[background-color,border-color,color] duration-500 ${
                           isActive
                             ? 'border-accent bg-accent text-primary'
                             : reached
                               ? 'border-tone bg-tone text-canvas'
                               : 'border-line bg-canvas text-fg-3'
                         }`}
-                      >
-                        <Icon className="h-6 w-6" />
-                      </div>
+                      />
                     </div>
                     <div
                       className={`flex-1 rounded-2xl border p-6 lg:p-7 transition-colors duration-300 hover:border-accent ${

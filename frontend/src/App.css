@@ -203,6 +203,27 @@
   color: var(--color-primary-dark);
 }
 
+/* Same size and weight as .btn-primary, filled dark teal (e.g. the consent
+   banner's Reject, which must be as prominent as Accept) */
+.btn-dark {
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+  padding: 14px 32px;
+  border-radius: 8px;
+  transition: transform 160ms ease-out, background-color 200ms ease, box-shadow 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-dark:hover {
+    transform: translateY(-2px);
+    background: var(--color-primary-dark);
+    box-shadow: 0 8px 20px -12px rgb(var(--color-primary-rgb) / 0.5);
+  }
+}
+
+.btn-dark:active { transform: scale(0.97); background: var(--color-primary-dark); }
+
 .btn-secondary {
   background: transparent;
   color: var(--text-primary);

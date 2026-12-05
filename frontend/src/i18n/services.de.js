@@ -48,6 +48,7 @@ export const servicesDe = {
         },
         faqPage: {
             crumb: "FAQ",
+            pick: "Zu welcher Leistung hast du eine Frage?",
         },
         notFound: {
             meta: {

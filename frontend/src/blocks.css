@@ -1,4 +1,4 @@
-/* ── Blocks: depth, islands and scene loops ─────────────────────────
+/* ── Blocks: depth and islands ─────────────────────────
    Shared by the redesigned content blocks. Colors only come from the
    existing tokens (index.css). Animations touch transform/opacity only;
    fx.css collapses every animation under prefers-reduced-motion, and each
@@ -68,41 +68,6 @@
   .bento-card:hover { transform: translateY(-6px); }
   .bento-card:hover::after { opacity: 1; }
 }
-
-/* ── Scene loops (paused until the card is hovered / the scene is live) ── */
-.scene [data-loop] { animation-play-state: paused; }
-.scene[data-live='true'] [data-loop],
-.group:hover .scene [data-loop] { animation-play-state: running; }
-
-@keyframes scene-travel {
-  0% { transform: translateX(0); opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { transform: translateX(var(--travel, 100px)); opacity: 0; }
-}
-@keyframes scene-pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.08); }
-}
-@keyframes scene-hop {
-  0%, 20% { transform: translate(0, 0); }
-  45%, 70% { transform: translate(var(--hop-x, 100%), var(--hop-y, 0)); }
-  95%, 100% { transform: translate(0, 0); }
-}
-@keyframes scene-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-@keyframes scene-cursor {
-  0% { transform: translate(0, 0); }
-  45%, 65% { transform: translate(var(--cx, 40px), var(--cy, 30px)); }
-  100% { transform: translate(0, 0); }
-}
-.loop-travel { animation: scene-travel 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
-.loop-pulse { animation: scene-pulse 2.4s ease-in-out infinite; }
-.loop-hop { animation: scene-hop 3.2s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
-.loop-bob { animation: scene-bob 3.6s ease-in-out infinite; }
-.loop-cursor { animation: scene-cursor 3s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
 
 /* Slow ambient float for hero layers (always running, tiny amplitude) */
 @keyframes ambient-float {

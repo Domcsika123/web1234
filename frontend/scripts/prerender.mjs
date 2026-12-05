@@ -85,6 +85,8 @@ const render = async (route) => {
     await wait(900);
   });
   return page.evaluate(() => {
+    // Client-only UI (the cookie consent card): never part of the static HTML
+    document.querySelectorAll('[data-no-prerender]').forEach((n) => n.remove());
     // Scripts injected at runtime by the analytics snippet; the template re-adds them
     document.querySelectorAll('script[src]').forEach((s) => {
       const src = s.getAttribute('src');

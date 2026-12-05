@@ -49,6 +49,7 @@ export const servicesHu = {
         },
         faqPage: {
             crumb: "GYIK",
+            pick: "Melyik szolgáltatásról van kérdésed?",
         },
         notFound: {
             meta: {

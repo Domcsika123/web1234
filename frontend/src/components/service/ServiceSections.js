@@ -5,7 +5,6 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Phone, X } from 'lucide-react';
 import { REVEAL_IN_VIEW, SectionHeader, revealMotion, revealOnView } from '../fx';
 import { useLang } from '../../i18n/LangContext';
-import { AUDIENCE_ICONS, DELIVERABLE_ICONS, OFFER_ICONS } from './serviceIcons';
 import { FanDeliverables } from './FanDeliverables';
 import { ProblemMachine } from './ProblemMachine';
 import { GlowField, Parallax, useMotionScale, useParallax } from '../motion/scroll';
@@ -119,7 +118,7 @@ export const ProblemSolution = ({ slug, content }) => {
    lg: [A ×2][B][C] / [D][E][F ×2]. Cells drift at slightly different speeds. */
 const CELL_DRIFT = [10, 30, 18, 24, 34, 12];
 
-const DeliverableCell = ({ item, Icon, index, image, inView, wide }) => (
+const DeliverableCell = ({ item, index, image, inView, wide }) => (
   <motion.li
     {...revealMotion(inView, 0.12 + index * 0.06)}
     className={wide ? 'sm:col-span-2' : ''}
@@ -146,10 +145,7 @@ const DeliverableCell = ({ item, Icon, index, image, inView, wide }) => (
           </div>
         )}
         <div className={`relative z-[2] flex flex-col p-7 ${wide ? 'md:w-[48%] md:justify-center lg:p-8' : ''}`}>
-          <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl border border-fg/10 bg-canvas shadow-[0_0_30px_-6px_rgb(var(--tone-rgb)/0.45)]">
-            <Icon className="h-5 w-5 text-tone transition-colors duration-300 group-hover:text-hot" strokeWidth={2} />
-          </span>
-          <h3 className={`mt-5 font-bold text-fg ${wide ? 'text-xl lg:text-2xl' : 'text-lg'}`}>{item.title}</h3>
+          <h3 className={`font-bold text-fg ${wide ? 'text-xl lg:text-2xl' : 'text-lg'}`}>{item.title}</h3>
           <p className="mt-2 text-fg-2 leading-relaxed">{item.description}</p>
         </div>
       </div>
@@ -159,14 +155,12 @@ const DeliverableCell = ({ item, Icon, index, image, inView, wide }) => (
 
 export const Deliverables = ({ slug, content, images = [], offer }) => {
   const [ref, inView] = useInView(REVEAL_IN_VIEW);
-  const icons = DELIVERABLE_ICONS[slug];
   const last = content.items.length - 1;
   // With an offer (website page): offer cards first, then the deliverables,
   // all in one fan-animated grid. Texts are used as they are.
   const fanItems = offer && [
-    ...offer.map((o, i) => ({ Icon: OFFER_ICONS[i], title: o.title, text: o.text })),
+    ...offer.map((o) => ({ title: o.title, text: o.text })),
     ...content.items.map((item, i) => ({
-      Icon: icons[i],
       title: item.title,
       text: item.description,
       wide: i === 0 || i === last,
@@ -194,7 +188,6 @@ export const Deliverables = ({ slug, content, images = [], offer }) => {
               <DeliverableCell
                 key={item.title}
                 item={item}
-                Icon={icons[i]}
                 index={i}
                 inView={inView}
                 wide={wide}
@@ -212,7 +205,6 @@ export const Deliverables = ({ slug, content, images = [], offer }) => {
 /* 04 – Who it is for: an editorial index list next to a sticky illustration */
 export const Audience = ({ slug, content, image }) => {
   const [ref, inView] = useInView(REVEAL_IN_VIEW);
-  const icons = AUDIENCE_ICONS[slug];
   // small drift: the 12% zoom always covers it, so the frame never shows an edge
   const [imgRef, imgY] = useParallax(18);
   return (
@@ -241,17 +233,13 @@ export const Audience = ({ slug, content, image }) => {
           </div>
           <ul className={`border-t border-fg/10 ${image ? '' : 'grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-x-10'}`}>
             {content.items.map((item, i) => {
-              const Icon = icons[i];
               return (
                 <motion.li
                   key={item.title}
                   {...revealOnView(i * 0.05)}
-                  className="group relative flex gap-5 border-b border-fg/10 py-6 lg:py-7"
+                  className="group relative border-b border-fg/10 py-6 lg:py-7"
                 >
                   <span aria-hidden="true" className="absolute -left-4 top-6 bottom-6 w-[3px] origin-top scale-y-0 rounded-full bg-accent transition-transform duration-300 group-hover:scale-y-100 lg:-left-6" />
-                  <span className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-2xl border border-fg/10 bg-fg/[0.04] transition-colors duration-300 group-hover:border-accent/50 group-hover:bg-accent/10">
-                    <Icon className="h-6 w-6 text-tone transition-colors duration-300 group-hover:text-hot" strokeWidth={1.75} aria-hidden="true" />
-                  </span>
                   <div className="transition-transform duration-300 group-hover:translate-x-1">
                     <h3 className="text-lg font-bold text-fg lg:text-xl">{item.title}</h3>
                     <p className="mt-1.5 text-fg-2 leading-relaxed">{item.text}</p>

@@ -6,7 +6,6 @@ import { AuraCodeLockup } from './AuraCodeLogo';
 import { Magnetic } from './fx';
 import { useLang } from '../i18n/LangContext';
 import { SERVICE_SLUGS } from '../i18n/services';
-import { SERVICE_ICONS } from './service/serviceIcons';
 
 const FlagHungary = () => (
   <svg viewBox="0 0 24 16" className="h-3.5 w-5 rounded-[2px]" aria-hidden="true">
@@ -208,7 +207,6 @@ const ServicesMenu = ({ label, isActive, onNavigate }) => {
               <ul className="grid grid-cols-2 gap-1">
                 {SERVICE_SLUGS.map((slug) => {
                   const item = svc.items[slug];
-                  const Icon = SERVICE_ICONS[slug];
                   const current = pathname === `/${slug}`;
                   return (
                     <li key={slug}>
@@ -217,11 +215,8 @@ const ServicesMenu = ({ label, isActive, onNavigate }) => {
                         data-menu-item
                         aria-current={current ? 'page' : undefined}
                         onClick={onNavigate}
-                        className={`group flex gap-3 rounded-xl p-3 transition-colors hover:bg-tone/10 focus-visible:bg-tone/10 focus-visible:outline-none ${current ? 'bg-tone/10' : ''}`}
+                        className={`group block rounded-xl p-3 transition-colors hover:bg-tone/10 focus-visible:bg-tone/10 focus-visible:outline-none ${current ? 'bg-tone/10' : ''}`}
                       >
-                        <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-tone/10">
-                          <Icon className="h-5 w-5 text-tone" strokeWidth={2} />
-                        </span>
                         <span>
                           <span className={`block text-sm font-semibold ${current ? 'text-accent' : 'text-fg group-hover:text-accent'}`}>
                             {item.name}
@@ -500,16 +495,14 @@ export const Navbar = () => {
                       className="overflow-hidden"
                     >
                       {SERVICE_SLUGS.map((slug) => {
-                        const Icon = SERVICE_ICONS[slug];
                         const current = pathname === `/${slug}`;
                         return (
                           <li key={slug}>
                             <Link
                               to={`/${slug}`}
                               aria-current={current ? 'page' : undefined}
-                              className={`flex items-center gap-3 py-3 pl-8 text-lg font-medium ${current ? 'text-accent' : 'text-fg-2'}`}
+                              className={`block py-3 pl-8 text-lg font-medium ${current ? 'text-accent' : 'text-fg-2'}`}
                             >
-                              <Icon className="h-5 w-5 text-tone" aria-hidden="true" />
                               {svc.items[slug].name}
                             </Link>
                           </li>

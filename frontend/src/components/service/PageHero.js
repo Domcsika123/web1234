@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import { RevealWords, introMotion } from '../fx';
 import { useLang } from '../../i18n/LangContext';
-import { SERVICE_ICONS, OFFER_ICONS } from './serviceIcons';
 import { isSmallScreen } from '../motion/scroll';
 import { CTA_IMAGE, HERO_LAYERS } from '../../seo/images';
 
@@ -254,29 +253,6 @@ export const PageHero = ({ crumbs, titleStart, titleAccent, subtitle, children }
   </section>
 );
 
-/* Visual shown until a generated hero image exists: the service icon inside
-   the same orbit rings as the home hero cube */
-const IconVisual = ({ slug }) => {
-  const Icon = SERVICE_ICONS[slug];
-  return (
-    <div className="relative mx-auto flex aspect-[16/9] w-full max-w-xl items-center justify-center" aria-hidden="true">
-      <motion.div
-        className="absolute h-[260px] w-[260px] rounded-full border border-tone/20"
-        animate={{ rotate: 360 }}
-        transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-      />
-      <motion.div
-        className="absolute h-[320px] w-[320px] rounded-full border border-tone/10"
-        animate={{ rotate: -360 }}
-        transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
-      />
-      <div className="flex h-28 w-28 items-center justify-center rounded-3xl border border-line bg-fg/[0.03]">
-        <Icon className="h-12 w-12 text-tone" strokeWidth={1.5} />
-      </div>
-    </div>
-  );
-};
-
 /* Prominent hero video (pages with a hero video, now: weboldal-keszites):
    a large, fully visible 16:9 clip beside the text on desktop and full-bleed
    under it on phones. No veil; only the edges feather into the hero. */
@@ -370,11 +346,6 @@ export const ServiceHero = ({ slug, service, image, video, crumbs }) => {
 
           {video && <HeroVideo video={video} />}
 
-          {!image && (
-            <motion.div {...introMotion(0.3, { opacity: 0, scale: 0.96 }, 0.8)} className="relative">
-              <IconVisual slug={slug} />
-            </motion.div>
-          )}
         </div>
 
       </div>

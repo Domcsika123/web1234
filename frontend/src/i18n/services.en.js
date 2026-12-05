@@ -48,6 +48,7 @@ export const servicesEn = {
         },
         faqPage: {
             crumb: "FAQ",
+            pick: "Which service is your question about?",
         },
         notFound: {
             meta: {

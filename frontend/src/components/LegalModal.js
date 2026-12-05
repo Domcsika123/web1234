@@ -56,8 +56,18 @@ Honlap: www.naih.hu
 8. Adatbiztonság
 A Szolgáltató a személyes adatok biztonságát korszerű technikai és szervezési intézkedésekkel védi. Az adatokat titkosított kapcsolaton keresztül továbbítjuk, és biztonságos szervereken tároljuk.
 
-9. Cookie-k (sütik) használata
-A weboldal működéséhez szükséges sütiket használ. Ezek a sütik biztosítják a weboldal megfelelő működését, és nem tárolnak személyes adatokat. Elemző célú sütiket csak az érintett kifejezett hozzájárulásával használunk.
+9. Sütik (cookie-k) és a böngészőben tárolt adatok
+A weboldal az alábbi adatokat tárolja a böngésződben.
+
+Szükséges (ezek nélkül az oldal nem működik megfelelően, ezért hozzájárulás nélkül is használjuk őket):
+- auracode-lang (localStorage): a választott nyelv megjegyzése.
+- auracode-consent (localStorage): a sütikkel kapcsolatos döntésed (engedélyezted vagy elutasítottad a statisztikát) és annak időpontja.
+Ezek nem tartalmaznak személyes adatot, és addig maradnak meg, amíg a böngészőben nem törlöd őket.
+
+Statisztika (csak a hozzájárulásoddal):
+- PostHog (ph_ kezdetű süti és localStorage-kulcsok; szolgáltató: PostHog Inc., USA): névtelen használati statisztika és munkamenet-felvétel arról, hogyan használják a látogatók az oldalt. Az űrlapmezők tartalma nem kerül rögzítésre. Célja, hogy lássuk, mi működik jól az oldalon. Jogalap: az érintett hozzájárulása (GDPR 6. cikk (1) bekezdés a) pont). A PostHog sütije legfeljebb 1 évig marad meg. Hozzájárulás nélkül a PostHog be sem töltődik.
+
+A hozzájárulásodat bármikor megadhatod vagy visszavonhatod az oldal alján (a láblécben) található „Süti-beállítások” linkkel. Visszavonáskor a PostHog sütijeit és tárolt adatait töröljük a böngésződből.
 
 10. Módosítások
 A Szolgáltató fenntartja a jogot jelen adatvédelmi tájékoztató módosítására. A módosításokról a weboldalon történő közzététellel értesítjük a felhasználókat.

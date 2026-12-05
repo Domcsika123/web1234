@@ -18,7 +18,7 @@ const clamp01 = (v) => Math.min(1, Math.max(0, v));
 /* One card (same look as the other "Mit kapsz" cards). Opaque background so
    cards in the deck never show through each other. */
 const CardBody = ({ item, compact }) => {
-  const { Icon, title, text, image, wide } = item;
+  const { title, text, image, wide } = item;
   return (
     <div
       className={`bento-card group flex h-full border border-fg/10 bg-canvas bg-[linear-gradient(160deg,rgb(var(--color-secondary-rgb)/0.28),transparent_62%)] shadow-[0_24px_50px_-30px_rgb(0_0_0/0.65)] ${
@@ -42,10 +42,7 @@ const CardBody = ({ item, compact }) => {
         </div>
       )}
       <div className={`relative z-[2] flex flex-col ${compact ? 'p-5 xl:p-6' : 'p-7'} ${wide ? 'md:w-[50%] md:justify-center' : ''}`}>
-        <span className="relative flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl border border-fg/10 bg-canvas shadow-[0_0_30px_-6px_rgb(var(--tone-rgb)/0.45)]">
-          <Icon className="h-5 w-5 text-tone transition-colors duration-300 group-hover:text-hot" strokeWidth={2} />
-        </span>
-        <h3 className={`font-bold text-fg ${compact ? 'mt-3 text-lg leading-snug' : 'mt-5 text-lg'} ${wide && !compact ? 'lg:text-2xl' : ''}`}>{title}</h3>
+        <h3 className={`font-bold text-fg ${compact ? 'text-lg leading-snug' : 'text-lg'} ${wide && !compact ? 'lg:text-2xl' : ''}`}>{title}</h3>
         <p className={`text-fg-2 ${compact ? 'mt-1.5 text-[15px] leading-snug' : 'mt-2 leading-relaxed'}`}>{text}</p>
       </div>
     </div>

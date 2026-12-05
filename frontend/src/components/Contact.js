@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { useSearchParams } from 'react-router-dom';
-import { Mail, Phone, MapPin, Send, CheckCircle, Check } from 'lucide-react';
+import { Send, CheckCircle, Check } from 'lucide-react';
 import { LegalModal } from './LegalModal';
 import { REVEAL_IN_VIEW, SectionTag, revealMotion, revealHeading } from './fx';
 import { GlowField, Parallax } from './motion/scroll';
@@ -75,19 +75,16 @@ export const Contact = ({ content }) => {
 
   const contactInfo = [
     {
-      icon: Mail,
       label: content.infoLabels[0],
       value: 'info@auracode.hu',
       href: 'mailto:info@auracode.hu',
     },
     {
-      icon: Phone,
       label: content.infoLabels[1],
       value: '+36 30 648 9678',
       href: 'tel:+36306489678',
     },
     {
-      icon: MapPin,
       label: content.infoLabels[2],
       value: content.location,
       href: null,
@@ -118,28 +115,28 @@ export const Contact = ({ content }) => {
 
         <div className="grid items-start gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-8">
           {/* Contact Info: dark teal panel with a drifting glow */}
-          <motion.div {...revealMotion(inView, 0.08)} className="lg:sticky lg:top-28">
-           <Parallax distance={18}>
-            <div className="island theme-dark p-7 text-fg sm:p-9 lg:p-10">
+          {/* lg: the card stretches to the form's height, and the picture fills
+              the free space between the contact rows and the badges (so the
+              section doesn't grow); below lg it sits there at up to 320 px */}
+          <motion.div {...revealMotion(inView, 0.08)} className="lg:sticky lg:top-28 lg:self-stretch">
+           <Parallax distance={18} className="lg:h-full">
+            <div className="island theme-dark p-7 text-fg sm:p-9 lg:flex lg:h-full lg:flex-col lg:p-10">
             <GlowField tone="coral" strength={0.9} />
             <div className="absolute inset-0 grid-bg opacity-25 pointer-events-none" />
-            <div className="relative">
+            <div className="relative lg:flex lg:flex-1 lg:flex-col">
             <h3 className="text-2xl font-bold mb-8">{content.title}</h3>
             <p className="text-fg-2 mb-8 leading-relaxed">
               {content.lead}
             </p>
 
-            <div className="divide-y divide-line mb-12">
+            <div className="divide-y divide-line mb-6">
               {contactInfo.map((info, index) => (
                 <motion.div
                   key={index}
                   {...revealMotion(inView, 0.14 + index * 0.05)}
-                  className="flex items-start gap-4 py-5"
+                  className="py-5"
                   data-testid={`contact-info-${index}`}
                 >
-                  <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl border border-fg/10 bg-fg/[0.06]">
-                    <info.icon className="w-5 h-5 text-hot" />
-                  </div>
                   <div>
                     <p className="font-mono text-xs text-fg-3 mb-1">{info.label}</p>
                     {info.href ? (
@@ -155,6 +152,21 @@ export const Contact = ({ content }) => {
                   </div>
                 </motion.div>
               ))}
+            </div>
+
+            <div className="relative mb-6 flex justify-center lg:min-h-[180px] lg:flex-1">
+              <img
+                src="/images/kapcsolat-kep.webp"
+                srcSet="/images/kapcsolat-kep-600.webp 600w, /images/kapcsolat-kep.webp 1200w"
+                sizes="(max-width: 1024px) 80vw, 480px"
+                width="1200"
+                height="1096"
+                alt={content.imageAlt}
+                loading="lazy"
+                decoding="async"
+                className="block h-auto w-full max-w-[320px] lg:absolute lg:inset-0 lg:m-auto lg:h-full lg:max-w-[480px] lg:object-contain"
+                data-testid="contact-image"
+              />
             </div>
 
             {/* Trust indicators */}

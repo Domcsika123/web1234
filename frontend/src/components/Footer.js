@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AuraCodeLockup } from './AuraCodeLogo';
 import { LegalModal } from './LegalModal';
+import { openConsentSettings } from '../consent/consent';
 
 export const Footer = ({ content }) => {
   const currentYear = new Date().getFullYear();
@@ -74,6 +75,9 @@ export const Footer = ({ content }) => {
             </button>
             <button onClick={() => setModal('aszf')} className="hover:text-link transition-colors">
               {content.terms}
+            </button>
+            <button onClick={openConsentSettings} className="hover:text-link transition-colors" data-testid="footer-cookie-settings">
+              {content.cookieSettings}
             </button>
           </div>
         </div>

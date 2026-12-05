@@ -8,7 +8,7 @@ import { GlowField } from './motion/scroll';
 
 /* asPage: the FAQ is the page itself (/gyik) – H1, dark, room for the navbar.
    theme / contactHref let service pages reuse it as a normal section. */
-export const FAQ = ({ content, asPage = false, theme, contactHref = '#contact' }) => {
+export const FAQ = ({ content, asPage = false, theme, contactHref = '#contact', picker, listKey }) => {
   const [ref, inView] = useInView(REVEAL_IN_VIEW);
   const Heading = asPage ? 'h1' : 'h2';
   const sectionTheme = theme || (asPage ? 'dark' : 'light');
@@ -39,8 +39,13 @@ export const FAQ = ({ content, asPage = false, theme, contactHref = '#contact' }
           </p>
         </motion.div>
 
+        {/* /gyik: service chooser above the questions */}
+        {picker}
+
+        {content.items.length > 0 && (
+        <>
         <motion.div {...revealMotion(inView, 0.08)}>
-          <AccordionPrimitive.Root type="single" collapsible className="flex flex-col gap-3">
+          <AccordionPrimitive.Root key={listKey} type="single" collapsible className="flex flex-col gap-3">
             {content.items.map((faq, index) => (
               <motion.div key={faq.question} {...revealMotion(inView, 0.1 + index * 0.05)}>
                 <AccordionPrimitive.Item
@@ -87,6 +92,8 @@ export const FAQ = ({ content, asPage = false, theme, contactHref = '#contact' }
             </a>
           )}
         </motion.div>
+        </>
+        )}
       </div>
     </section>
   );
