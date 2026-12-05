@@ -30,7 +30,8 @@ const range = (p, a, b) => clamp01((p - a) / (b - a));
 /* 1 – Outdated site → modern site, as two generated screenshots (Sume) of
    a made-up salon. Scroll fades the ugly one out first, then brings the
    modern one in, so the two never show at the same time. */
-const ScreenShot = ({ img }) => (
+// contain: the whole 16:9 shot fits the 16:10 laptop screen (nothing cut off)
+const ScreenShot = ({ img, contain }) => (
   <img
     src={img.src}
     srcSet={img.srcSet}
@@ -40,37 +41,32 @@ const ScreenShot = ({ img }) => (
     alt=""
     loading="lazy"
     decoding="async"
-    className="absolute inset-0 h-full w-full object-cover object-top"
+    className={`absolute inset-0 h-full w-full ${contain ? 'object-contain' : 'object-cover object-top'}`}
   />
 );
 
-const SceneModernize = ({ p, laptop }) => {
+const SceneModernize = ({ p: raw, laptop }) => {
   const set = laptop ? MACHINE_IMAGES.desktop : MACHINE_IMAGES.phone;
-  // laptop keeps its original pacing; the phone switches early in its step
-  const [outA, outB, inA, inB] = laptop ? [0.12, 0.34, 0.36, 0.58] : [0.04, 0.18, 0.2, 0.36];
+  // spring-smoothed so a quick flick of the wheel doesn't jump the swap
+  // (the phone stage is already smoothed, so only the laptop gets it)
+  const smooth = useSpring(raw, { stiffness: 90, damping: 26, restDelta: 0.0005 });
+  const p = laptop ? smooth : raw;
+  // laptop: step 1 is extra tall; the laptop is pinned and fully in view from
+  // p ≈ 0.31, so the swap starts only after that. The phone switches early.
+  const [outA, outB, inA, inB] = laptop ? [0.36, 0.5, 0.52, 0.66] : [0.04, 0.18, 0.2, 0.36];
   const uglyOpacity = useTransform(p, (v) => 1 - range(v, outA, outB));
   const uglyScale = useTransform(p, (v) => 1 - 0.04 * range(v, outA, outB));
   const prettyOpacity = useTransform(p, (v) => range(v, inA, inB));
   const prettyY = useTransform(prettyOpacity, [0, 1], [14, 0]);
-  // laptop: afterwards the same modern site slides in on a small phone
-  const phoneT = useTransform(p, (v) => range(v, 0.68, 0.9));
-  const phoneX = useTransform(phoneT, [0, 1], [70, 0]);
   return (
     <div className="absolute inset-0 overflow-hidden bg-canvas">
       <motion.div style={{ opacity: uglyOpacity, scale: uglyScale }} className="absolute inset-0">
+        {/* the old site fills the screen (only its grey margin gets cropped) */}
         <ScreenShot img={set.ugly} />
       </motion.div>
       <motion.div style={{ opacity: prettyOpacity, y: prettyY }} className="absolute inset-0">
-        <ScreenShot img={set.pretty} />
+        <ScreenShot img={set.pretty} contain={laptop} />
       </motion.div>
-      {laptop && (
-        <motion.div
-          style={{ opacity: phoneT, x: phoneX }}
-          className="absolute bottom-2 right-2 h-[86%] w-[27%] overflow-hidden rounded-[14px] border-[3px] border-primary bg-canvas shadow-2xl"
-        >
-          <ScreenShot img={MACHINE_IMAGES.phone.pretty} />
-        </motion.div>
-      )}
     </div>
   );
 };
@@ -493,10 +489,16 @@ const Step = ({ item, index, isActive, progress, onActive, labels }) => {
   });
   // Within the active pair the problem steps back once the solution is lit
   const problemFade = useTransform(scrollYProgress, [0.35, 0.65], reduce ? [1, 1] : [1, 0.55]);
+  // desktop step 1: a longer, calmer scroll for the old → new site swap; the
+  // text stays pinned beside the laptop meanwhile
+  const long = index === 0 && !reduce;
 
   return (
-    <li ref={ref} className="flex min-h-[56vh] items-center last:min-h-[44vh] lg:min-h-[76vh] lg:last:min-h-[60vh]">
-      <div className="relative w-full pl-7 lg:pl-9">
+    <li
+      ref={ref}
+      className={`flex min-h-[56vh] items-center last:min-h-[44vh] ${long ? 'lg:min-h-[200vh] lg:items-start' : 'lg:min-h-[76vh] lg:last:min-h-[60vh]'}`}
+    >
+      <div className={`relative w-full pl-7 lg:pl-9 ${long ? 'lg:sticky lg:top-[calc(50vh-11rem)] lg:mt-[22vh]' : ''}`}>
         <span
           aria-hidden="true"
           className={`absolute left-0 top-1 h-3 w-3 rounded-full border-2 transition-colors duration-300 ${

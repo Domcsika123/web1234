@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useId } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, ChevronDown, LayoutGrid, Mail, Phone } from 'lucide-react';
+import { ArrowRight, ChevronDown, Mail, Phone } from 'lucide-react';
 import { AuraCodeLockup } from './AuraCodeLogo';
 import { Magnetic } from './fx';
 import { useLang } from '../i18n/LangContext';
@@ -104,7 +104,7 @@ const useActiveSection = (ids, enabled) => {
   return active;
 };
 
-const SERVICE_PATHS = ['/szolgaltatasok', ...SERVICE_SLUGS.map((s) => `/${s}`)];
+const SERVICE_PATHS = SERVICE_SLUGS.map((s) => `/${s}`);
 
 // "/" -> "home", "#process" -> "process", "/gyik" -> "gyik"
 const linkId = (href) => (href === '/' ? 'home' : href.replace(/^[#/]/, ''));
@@ -233,22 +233,6 @@ const ServicesMenu = ({ label, isActive, onNavigate }) => {
                   );
                 })}
               </ul>
-              <Link
-                to="/szolgaltatasok"
-                data-menu-item
-                aria-current={pathname === '/szolgaltatasok' ? 'page' : undefined}
-                onClick={onNavigate}
-                className="mt-2 flex items-center justify-between gap-3 rounded-xl border-t border-line px-3 pb-2 pt-4 text-sm transition-colors hover:text-accent focus-visible:text-accent focus-visible:outline-none"
-              >
-                <span className="flex items-center gap-2 font-semibold text-fg">
-                  <LayoutGrid className="h-4 w-4 text-tone" aria-hidden="true" />
-                  {copy.navbar.servicesAll}
-                </span>
-                <span className="flex items-center gap-1.5 text-xs text-fg-3">
-                  {copy.navbar.servicesAllDesc}
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </span>
-              </Link>
             </div>
           </motion.div>
         )}
@@ -515,9 +499,8 @@ export const Navbar = () => {
                       transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
                       className="overflow-hidden"
                     >
-                      {[...SERVICE_SLUGS, 'szolgaltatasok'].map((slug) => {
-                        const isAll = slug === 'szolgaltatasok';
-                        const Icon = isAll ? LayoutGrid : SERVICE_ICONS[slug];
+                      {SERVICE_SLUGS.map((slug) => {
+                        const Icon = SERVICE_ICONS[slug];
                         const current = pathname === `/${slug}`;
                         return (
                           <li key={slug}>
@@ -527,7 +510,7 @@ export const Navbar = () => {
                               className={`flex items-center gap-3 py-3 pl-8 text-lg font-medium ${current ? 'text-accent' : 'text-fg-2'}`}
                             >
                               <Icon className="h-5 w-5 text-tone" aria-hidden="true" />
-                              {isAll ? content.servicesAll : svc.items[slug].name}
+                              {svc.items[slug].name}
                             </Link>
                           </li>
                         );

@@ -8,7 +8,7 @@ import { LangProvider } from "./i18n/LangContext";
 import { SERVICE_SLUGS } from "./i18n/services";
 import { HomePage } from "./pages/HomePage";
 import { ServicePage } from "./pages/ServicePage";
-import { ContactPage, FaqPage, NotFoundPage, ServicesPage } from "./pages/OtherPages";
+import { ContactPage, FaqPage, NotFoundPage } from "./pages/OtherPages";
 
 // Template previews are large and rarely visited: load them on demand.
 const preview = (name) =>
@@ -69,7 +69,8 @@ function App() {
           <Suspense fallback={<div className="bg-canvas min-h-screen" />}>
             <Routes>
               <Route path="/" element={<HomePage />} />
-              <Route path="/szolgaltatasok" element={<ServicesPage />} />
+              {/* the overview page was removed: the home page lists the services */}
+              <Route path="/szolgaltatasok" element={<Navigate to="/#szolgaltatasaink" replace />} />
               {SERVICE_SLUGS.map((slug) => (
                 <Route key={slug} path={`/${slug}`} element={<ServicePage slug={slug} />} />
               ))}

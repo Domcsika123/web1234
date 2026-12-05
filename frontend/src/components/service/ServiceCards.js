@@ -5,9 +5,9 @@ import { ArrowRight, Check } from 'lucide-react';
 import { REVEAL_IN_VIEW, SectionHeader, revealMotion } from '../fx';
 import { useLang } from '../../i18n/LangContext';
 import { SERVICE_SLUGS } from '../../i18n/services';
-import { SERVICE_ICONS } from './serviceIcons';
 import { SERVICE_SCENES } from './MiniScenes';
 import { Parallax } from '../motion/scroll';
+import { SERVICE_SHOWCASE } from '../../seo/images';
 
 /* Bento layout for the four services: the wide cells alternate sides
    ([web ×3][ads ×2] / [automation ×2][crm ×3] on a 5-column grid) and are the
@@ -33,7 +33,6 @@ const ServiceCard = ({ slug, index, dark, span, withBullets, sectionInView }) =>
   const { svc } = useLang();
   const [ref, inView] = useInView({ triggerOnce: true, rootMargin: '-60px' });
   const item = svc.items[slug];
-  const Icon = SERVICE_ICONS[slug];
   const Scene = SERVICE_SCENES[slug];
 
   return (
@@ -61,12 +60,7 @@ const ServiceCard = ({ slug, index, dark, span, withBullets, sectionInView }) =>
             <Scene inView={inView} />
           </div>
           <div className="relative z-[2] flex flex-1 flex-col p-7 lg:p-8">
-            <div className="flex items-center gap-3">
-              <span className={`flex h-10 w-10 items-center justify-center rounded-xl ${dark ? 'bg-fg/10' : 'bg-secondary-soft'}`}>
-                <Icon className={`h-5 w-5 ${dark ? 'text-tone' : 'text-secondary'}`} strokeWidth={2} />
-              </span>
-              <h3 className="text-xl font-bold text-fg">{item.name}</h3>
-            </div>
+            <h3 className="text-xl font-bold text-fg">{item.name}</h3>
             <p className="mt-3 max-w-md text-fg-2 leading-relaxed">{item.short}</p>
             {withBullets && (
               <ul className="mt-5 flex flex-col gap-2.5">
@@ -114,6 +108,48 @@ export const ServiceGrid = ({ slugs = SERVICE_SLUGS, inView, withBullets = false
   );
 };
 
+/* Home page: the four services as bare, transparent device mockups on the
+   section background (no card, frame or fill), each with its name below;
+   image + name form one link to the service subpage. Hover: the image lifts
+   slightly and the name turns coral; no movement with reduced motion. */
+// 4 services: 2×2 grid (home); 3 (related on a subpage): one row of three
+const ServiceShowcase = ({ slugs = SERVICE_SLUGS, inView, className = '' }) => {
+  const { svc, lang } = useLang();
+  const three = slugs.length === 3;
+  return (
+    <ul className={`grid gap-14 ${three ? 'md:grid-cols-3 md:gap-x-8 lg:gap-x-12' : 'md:grid-cols-2 md:gap-x-16 md:gap-y-20'} ${className}`}>
+      {slugs.map((slug, i) => {
+        const item = svc.items[slug];
+        const pic = SERVICE_SHOWCASE[slug];
+        return (
+          <motion.li key={slug} {...revealMotion(inView, 0.12 + i * 0.07)}>
+            <Link
+              to={`/${slug}`}
+              className="group block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              data-testid={`service-link-${slug}`}
+            >
+              <img
+                src={pic.src}
+                srcSet={pic.srcSet}
+                sizes={three ? '(min-width: 1280px) 380px, (min-width: 768px) 31vw, 100vw' : '(min-width: 1280px) 590px, (min-width: 768px) 46vw, 100vw'}
+                width={pic.width}
+                height={pic.height}
+                alt={`${item.name} – ${pic.alt[lang] || pic.alt.hu}`}
+                loading="lazy"
+                decoding="async"
+                className="block h-auto w-full max-w-full motion-safe:transition-transform motion-safe:[transition-duration:250ms] motion-safe:ease-out motion-safe:group-hover:-translate-y-1.5 motion-safe:group-hover:scale-[1.02]"
+              />
+              <h3 className="mt-3.5 text-center text-xl font-bold text-fg transition-colors [transition-duration:250ms] ease-out group-hover:text-accent lg:text-2xl">
+                {item.name}
+              </h3>
+            </Link>
+          </motion.li>
+        );
+      })}
+    </ul>
+  );
+};
+
 /* Home page "Szolgáltatásaink" section */
 export const ServicesOverview = () => {
   const { svc } = useLang();
@@ -136,15 +172,7 @@ export const ServicesOverview = () => {
           inView={inView}
           testId="services-overview-headline"
         />
-        <ServiceGrid inView={inView} className="mt-14 lg:mt-16" />
-        <motion.div {...revealMotion(inView, 0.4)} className="mt-12 text-center">
-          <Link
-            to="/szolgaltatasok"
-            className="font-medium text-hot underline underline-offset-4 decoration-1 hover:decoration-2"
-          >
-            {ui.all} →
-          </Link>
-        </motion.div>
+        <ServiceShowcase inView={inView} className="mt-14 lg:mt-16" />
       </div>
     </section>
   );
@@ -160,11 +188,7 @@ export const RelatedServices = ({ current, tag }) => {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 dot-bg fade-mask-y opacity-60" />
       <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
         <SectionHeader tag={tag || ui.tag} start={ui.headlineStart} accent={ui.headlineAccent} inView={inView} />
-        <ServiceGrid
-          slugs={SERVICE_SLUGS.filter((s) => s !== current)}
-          inView={inView}
-          className="mt-14 lg:mt-16"
-        />
+        <ServiceShowcase slugs={SERVICE_SLUGS.filter((s) => s !== current)} inView={inView} className="mt-14 lg:mt-16" />
       </div>
     </section>
   );

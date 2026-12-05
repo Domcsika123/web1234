@@ -60,7 +60,16 @@ export const HERO_LAYERS = {
 
 // Website problem block, scene 1: generated screenshots of a made-up salon
 // site, before (outdated) and after (modern), desktop 16:9 and phone 9:16.
+/* Home "Szolgáltatásaink": transparent device mockups, one per service
+   (16:9, 1600 + 800 px WebP with alpha). alt: what the mockup shows. */
+export const SERVICE_SHOWCASE = {
+  'weboldal-keszites': { ...img('services/weboldal-keszites', 1600, 900), alt: { hu: 'laptop és telefon mockup', en: 'laptop and phone mockup', de: 'Laptop- und Smartphone-Mockup' } },
+  hirdeteskezeles: { ...img('services/hirdeteskezeles', 1600, 900), alt: { hu: 'telefon Instagram-hirdetéssel és statisztika-kártyákkal', en: 'phone with an Instagram ad and stats cards', de: 'Smartphone mit Instagram-Anzeige und Statistikkarten' } },
+  automatizacio: { ...img('services/automatizacio', 1600, 900), alt: { hu: 'telefon zárolási képernyő automatikus értesítésekkel', en: 'phone lock screen with automated notifications', de: 'Smartphone-Sperrbildschirm mit automatischen Benachrichtigungen' } },
+  'egyedi-szoftver-crm': { ...img('services/egyedi-szoftver-crm', 1600, 900), alt: { hu: 'laptop CRM kanban táblával', en: 'laptop with a CRM kanban board', de: 'Laptop mit CRM-Kanban-Board' } },
+};
+
 export const MACHINE_IMAGES = {
-  desktop: { ugly: img('gep-csunya-desktop', 1600, 900), pretty: img('gep-szep-desktop', 1600, 900) },
+  desktop: { ugly: img('gep-csunya-desktop', 1044, 652), pretty: img('gep-szep-desktop', 1600, 900) },
   phone: { ugly: img('gep-csunya-mobil', 1152, 2048), pretty: img('gep-szep-mobil', 1152, 2048) },
 };

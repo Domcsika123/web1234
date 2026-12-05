@@ -14,55 +14,6 @@ import { JsonLd, Seo } from '../seo/Seo';
 import { breadcrumbSchema, faqSchema } from '../seo/schema';
 import { SiteLayout, renumberTag } from './SiteLayout';
 
-/* /szolgaltatasok – overview of all four services */
-export const ServicesPage = () => {
-  const { lang, copy, svc } = useLang();
-  const ui = svc.ui.servicesPage;
-  const [ref, inView] = useInView(REVEAL_IN_VIEW);
-  const crumbs = [
-    { name: svc.ui.home, path: '/' },
-    { name: svc.ui.services, path: '/szolgaltatasok' },
-  ];
-
-  return (
-    <SectionTotal.Provider value="03">
-      <Seo title={ui.meta.title} description={ui.meta.description} path="/szolgaltatasok" lang={lang} />
-      <SiteLayout scatter="services">
-        <JsonLd
-          data={[
-            breadcrumbSchema(crumbs),
-            {
-              '@context': 'https://schema.org',
-              '@type': 'ItemList',
-              itemListElement: SERVICE_SLUGS.map((slug, i) => ({
-                '@type': 'ListItem',
-                position: i + 1,
-                name: svc.items[slug].name,
-                url: `https://auracode.hu/${slug}`,
-              })),
-            },
-          ]}
-        />
-        <PageHero crumbs={crumbs} titleStart={ui.titleStart} titleAccent={ui.titleAccent} />
-        <section ref={ref} className="theme-light bg-canvas text-fg py-24 lg:py-32" data-testid="services-list">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12">
-            <SectionHeader
-              tag={ui.listTag}
-              start={ui.listHeadlineStart}
-              accent={ui.listHeadlineAccent}
-              subtitle={ui.listSubtitle}
-              inView={inView}
-            />
-            <ServiceGrid inView={inView} withBullets className="mt-14 lg:mt-16" />
-          </div>
-        </section>
-        <Process content={{ ...copy.process, tag: ui.processTag }} />
-        <Contact content={{ ...copy.contact, tag: renumberTag(copy.contact.tag, '03') }} />
-      </SiteLayout>
-    </SectionTotal.Provider>
-  );
-};
-
 /* /kapcsolat – contact / quote request page */
 export const ContactPage = () => {
   const { lang, copy, svc } = useLang();

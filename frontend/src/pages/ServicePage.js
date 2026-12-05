@@ -40,7 +40,6 @@ export const ServicePage = ({ slug }) => {
   const shift = (tag) => (hasTemplates ? renumberTag(tag, pad(parseInt(tag, 10) + 1)) : tag);
   const crumbs = [
     { name: svc.ui.home, path: '/' },
-    { name: svc.ui.services, path: '/szolgaltatasok' },
     { name: service.name, path },
   ];
 

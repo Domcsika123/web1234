@@ -2,7 +2,6 @@
   "site": "https://auracode.hu",
   "indexable": [
     { "path": "/", "priority": "1.0" },
-    { "path": "/szolgaltatasok", "priority": "0.9" },
     { "path": "/weboldal-keszites", "priority": "0.9" },
     { "path": "/hirdeteskezeles", "priority": "0.9" },
     { "path": "/automatizacio", "priority": "0.9" },

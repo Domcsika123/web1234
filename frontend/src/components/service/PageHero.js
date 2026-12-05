@@ -233,7 +233,7 @@ const HeroTitle = ({ start, accent }) => (
   </h1>
 );
 
-/* Compact dark header for /szolgaltatasok, /kapcsolat and the 404 page */
+/* Compact dark header for /kapcsolat and the 404 page */
 export const PageHero = ({ crumbs, titleStart, titleAccent, subtitle, children }) => (
   <section className="theme-dark relative overflow-hidden noise-overlay bg-canvas text-fg">
     <HeroImageBackdrop image={CTA_IMAGE} />
