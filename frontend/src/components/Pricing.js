@@ -23,9 +23,9 @@ const PlanCta = ({ contactHref, className, children, ...rest }) =>
 const PlanCard = ({ plan, content, index, inView, contactHref }) => (
   <motion.article
     {...revealMotion(inView, 0.15 + index * 0.06)}
-    className={`relative flex h-full flex-col rounded-[24px] p-7 lg:p-8 ${
+    className={`relative flex h-full flex-col rounded-[24px] p-7 lg:px-7 lg:py-6 ${
       plan.featured
-        ? 'theme-light bg-canvas text-fg ring-2 ring-accent shadow-[0_40px_90px_-30px_rgb(var(--color-accent-rgb)/0.55)] lg:-my-6 lg:py-12'
+        ? 'theme-light bg-canvas text-fg ring-2 ring-accent shadow-[0_40px_90px_-30px_rgb(var(--color-accent-rgb)/0.55)] lg:-my-3 lg:py-6'
         : 'border border-fg/10 bg-fg/[0.05] text-fg backdrop-blur-sm'
     }`}
     data-testid={`pricing-card-${index}`}
@@ -37,19 +37,19 @@ const PlanCard = ({ plan, content, index, inView, contactHref }) => (
     )}
 
     <header>
-      <h3 className="text-xl lg:text-2xl font-bold text-fg">{plan.name}</h3>
-      <p className="mt-1.5 text-sm text-fg-2">{plan.subtitle}</p>
+      <h3 className="text-xl font-bold text-fg">{plan.name}</h3>
+      <p className="mt-1.5 text-sm text-fg-2 lg:mt-1">{plan.subtitle}</p>
     </header>
 
-    <div className="mt-6 border-b border-line pb-6">
-      <p className="text-3xl lg:text-4xl font-black tracking-tight text-fg" style={{ fontFamily: 'Outfit, sans-serif' }}>
+    <div className="mt-6 border-b border-line pb-6 lg:mt-3 lg:pb-3">
+      <p className="text-3xl font-black tracking-tight text-fg" style={{ fontFamily: 'Outfit, sans-serif' }}>
         {plan.price}
       </p>
       <p className="mt-1 text-xs text-fg-3">{content.priceNote}</p>
     </div>
 
     <p className="sr-only">{content.includesLabel}</p>
-    <ul className="mt-6 flex flex-col gap-3">
+    <ul className="mt-6 flex flex-col gap-3 lg:mt-3 lg:gap-1.5">
       {plan.includes.map((item) => (
         <li key={item} className="flex items-start gap-3 text-sm text-fg">
           <span className="mt-px flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-secondary-soft">
@@ -60,8 +60,8 @@ const PlanCard = ({ plan, content, index, inView, contactHref }) => (
       ))}
     </ul>
 
-    <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-fg-3">{content.excludesLabel}</p>
-    <ul className="mt-3 flex flex-col gap-2.5">
+    <p className="mt-6 lg:mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-fg-3">{content.excludesLabel}</p>
+    <ul className="mt-3 flex flex-col gap-2.5 lg:mt-2 lg:gap-1.5">
       {plan.excludes.map((item) => (
         <li key={item} className="flex items-start gap-3 text-sm text-fg-3">
           <span className="mt-px flex h-5 w-5 flex-shrink-0 items-center justify-center">
@@ -72,10 +72,10 @@ const PlanCard = ({ plan, content, index, inView, contactHref }) => (
       ))}
     </ul>
 
-    <div className="mt-auto pt-8">
+    <div className="mt-auto pt-8 lg:pt-4">
       <PlanCta
         contactHref={contactHref}
-        className={`${plan.featured ? 'btn-primary' : 'btn-secondary'} group flex w-full items-center justify-center gap-2`}
+        className={`${plan.featured ? 'btn-primary' : 'btn-secondary'} group flex w-full items-center justify-center gap-2 lg:!py-3`}
         data-testid={`pricing-cta-${index}`}
       >
         {content.cta}
@@ -109,7 +109,7 @@ export const Pricing = ({ content, id = 'pricing', contactHref }) => {
         <motion.div {...revealMotion(inView, 0.1)} className="island theme-dark mt-16 text-fg lg:mt-20">
           <GlowField tone="coral" strength={1.1} />
           <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
-          <div className="relative mx-auto grid max-w-md gap-8 px-5 py-12 sm:px-8 lg:max-w-none lg:grid-cols-3 lg:items-stretch lg:gap-6 lg:px-10 lg:py-16">
+          <div className="relative mx-auto grid max-w-md gap-8 px-5 py-12 sm:px-8 lg:max-w-none lg:grid-cols-3 lg:items-stretch lg:gap-6 lg:px-10 lg:py-12">
             {content.plans.map((plan, index) => (
               <Parallax key={plan.name} distance={plan.featured ? 0 : 22} className="h-full">
                 <PlanCard plan={plan} content={content} index={index} inView={inView} contactHref={contactHref} />

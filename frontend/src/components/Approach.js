@@ -109,7 +109,7 @@ const focusRing = 'focus:outline-none focus-visible:outline focus-visible:outlin
 const TabText = ({ goal, isActive }) => (
   <span className="block min-w-0">
     <span className={`block font-mono text-xs uppercase tracking-[0.16em] transition-colors ${isActive ? 'text-hot' : 'text-fg-3'}`}>{goal.label}</span>
-    <span className={`mt-1.5 block whitespace-nowrap text-[clamp(15px,1.25vw,18px)] font-semibold transition-colors ${isActive ? 'text-fg' : 'text-fg/80'}`}>
+    <span className={`mt-1.5 block [text-wrap:balance] text-[clamp(15px,1.25vw,18px)] font-semibold transition-colors ${isActive ? 'text-fg' : 'text-fg/80'}`}>
       {goal.question}
     </span>
   </span>

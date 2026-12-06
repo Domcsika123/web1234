@@ -88,7 +88,7 @@ export const servicesHu = {
                 description: "Weboldal és webshop készítés kkv-knak: ingyenes demó oldal 24 órán belül, 1–4 hét átfutás, fix ár és 30 nap garancia. Kérj ajánlatot!",
             },
             hero: {
-                titleStart: "Weboldal készítés,",
+                titleStart: "Weboldalt készítünk,",
                 titleAccent: "ami ügyfelet hoz",
                 subtitle: "Elavult, lassú vagy nem hoz megkeresést a mostani oldalad? Modern, gyors, SEO-alapokkal épített weboldalt és webshopot készítünk kis- és középvállalkozásoknak, fix áron.",
                 primaryCta: "Kérj ingyenes demót",

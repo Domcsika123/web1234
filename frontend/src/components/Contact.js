@@ -16,7 +16,7 @@ const servicesFromQuery = (params, options) => {
     .filter((s) => allowed.includes(s));
 };
 
-export const Contact = ({ content }) => {
+export const Contact = ({ content, showImage = true }) => {
   const [ref, inView] = useInView(REVEAL_IN_VIEW);
   const [searchParams] = useSearchParams();
   const serviceOptions = content.form.servicesOptions;
@@ -171,7 +171,8 @@ export const Contact = ({ content }) => {
             </ul>
 
             {/* the chat mockup takes the rest of the card, bleeding a little
-                into the side and bottom padding */}
+                into the side and bottom padding (not on /kapcsolat) */}
+            {showImage && (
             <div className="relative -mx-2 mt-6 flex justify-center sm:-mx-4 lg:-mx-6 lg:-mb-4 lg:mt-4 lg:min-h-[240px] lg:flex-1">
               <img
                 src="/images/kapcsolat-kep.webp"
@@ -186,6 +187,7 @@ export const Contact = ({ content }) => {
                 data-testid="contact-image"
               />
             </div>
+            )}
             </div>
             </div>
            </Parallax>

@@ -28,7 +28,7 @@ export const ContactPage = () => {
       <SiteLayout scatter="contact">
         <JsonLd data={breadcrumbSchema(crumbs)} />
         <PageHero crumbs={crumbs} titleStart={ui.titleStart} titleAccent={ui.titleAccent} />
-        <Contact content={{ ...copy.contact, tag: renumberTag(copy.contact.tag) }} />
+        <Contact content={{ ...copy.contact, tag: renumberTag(copy.contact.tag) }} showImage={false} />
       </SiteLayout>
     </>
   );

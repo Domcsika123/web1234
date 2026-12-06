@@ -52,7 +52,7 @@ export const content = {
             goals: [
                 { label: "Weboldal", question: "Nem találnak meg az ügyfelek?" },
                 { label: "Hirdetés", question: "Hirdetsz, de nincs eredménye?" },
-                { label: "Automatizáció", question: "Elvisz a sok kézi munka?" },
+                { label: "Automatizáció", question: "Elúszol a sok manuális adminisztrációban?" },
                 { label: "CRM", question: "Elvesznek az érdeklődők?" },
             ],
             answerLine: "A válasz határozza meg, mit és hogyan építünk.",

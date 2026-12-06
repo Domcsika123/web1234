@@ -24,7 +24,6 @@ export const SERVICE_IMAGES = {
       mobilePoster: '/images/aura-uj-hero-mobile-poster.webp',
       still: img('weboldal-keszites-hero-video-still', 1280, 720),
     },
-    audience: cell('kinek-weboldal'),
     // "Mit kapsz" bento: the two wide cells (first and last deliverable)
     deliverables: [cell('mitkapsz-weboldal-design'), cell('mitkapsz-weboldal-elesites')],
     og: '/images/og/weboldal-keszites.jpg',
