@@ -46,6 +46,29 @@ export const servicesDe = {
             titleAccent: "Unternehmen sprechen",
             subtitle: "Schreib uns, wobei wir helfen können, und wir antworten innerhalb von 24 Stunden. Die erste Beratung ist kostenlos.",
         },
+        legal: {
+            contents: "Inhalt",
+            updated: "Zuletzt aktualisiert:",
+            huOnly: "Dieses Dokument ist nur auf Ungarisch verfügbar. Rechtsverbindlich ist die ungarische Fassung.",
+            privacy: {
+                meta: {
+                    title: "Datenschutzerklärung | AuraCode",
+                    description: "Welche Daten AuraCode verarbeitet, warum und auf welcher Rechtsgrundlage, wie lange, wer die Auftragsverarbeiter sind und welche Rechte du hast.",
+                },
+                crumb: "Datenschutz",
+                titleStart: "Unsere",
+                titleAccent: "Datenschutzerklärung",
+            },
+            terms: {
+                meta: {
+                    title: "Allgemeine Geschäftsbedingungen (AGB) | AuraCode",
+                    description: "Bedingungen der Leistungen von AuraCode: Bestellung, Preise und Zahlung, Fristen, Urheberrecht, Gewährleistung, Haftung und Vertragsbeendigung.",
+                },
+                crumb: "AGB",
+                titleStart: "Allgemeine",
+                titleAccent: "Geschäftsbedingungen",
+            },
+        },
         faqPage: {
             crumb: "FAQ",
             pick: "Zu welcher Leistung hast du eine Frage?",

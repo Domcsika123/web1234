@@ -7,7 +7,9 @@
     { "path": "/automatizacio", "priority": "0.9" },
     { "path": "/egyedi-szoftver-crm", "priority": "0.9" },
     { "path": "/kapcsolat", "priority": "0.7" },
-    { "path": "/gyik", "priority": "0.6" }
+    { "path": "/gyik", "priority": "0.6" },
+    { "path": "/adatvedelem", "priority": "0.3" },
+    { "path": "/aszf", "priority": "0.3" }
   ],
   "prerenderOnly": [
     "/preview/gastro",

@@ -47,6 +47,29 @@ export const servicesHu = {
             titleAccent: "vállalkozásodról",
             subtitle: "Írd meg, miben segíthetünk, és 24 órán belül válaszolunk. Az első konzultáció ingyenes.",
         },
+        legal: {
+            contents: "Tartalom",
+            updated: "Utolsó frissítés:",
+            huOnly: "",
+            privacy: {
+                meta: {
+                    title: "Adatvédelmi nyilatkozat | AuraCode",
+                    description: "Milyen személyes adatokat kezel az AuraCode, milyen célból és jogalapon, meddig, kik az adatfeldolgozók, és milyen jogaid vannak. Sütik és statisztika.",
+                },
+                crumb: "Adatvédelem",
+                titleStart: "Adatvédelmi",
+                titleAccent: "nyilatkozat",
+            },
+            terms: {
+                meta: {
+                    title: "Általános Szerződési Feltételek (ÁSZF) | AuraCode",
+                    description: "Az AuraCode szolgáltatásainak feltételei: megrendelés, árak és fizetés, határidők, szerzői jogok, garancia, felelősség és a szerződés megszüntetése.",
+                },
+                crumb: "ÁSZF",
+                titleStart: "Általános Szerződési",
+                titleAccent: "Feltételek",
+            },
+        },
         faqPage: {
             crumb: "GYIK",
             pick: "Melyik szolgáltatásról van kérdésed?",

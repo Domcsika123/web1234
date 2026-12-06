@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, Send, CheckCircle, Check } from 'lucide-react';
-import { LegalModal } from './LegalModal';
 import { REVEAL_IN_VIEW, SectionTag, revealMotion, revealHeading } from './fx';
 import { GlowField, Parallax } from './motion/scroll';
 
@@ -41,7 +40,6 @@ export const Contact = ({ content, showImage = true }) => {
 
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [modal, setModal] = useState(null);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -301,9 +299,9 @@ export const Contact = ({ content, showImage = true }) => {
                 />
                 <label htmlFor="privacy" className="text-sm text-fg-2">
                   {content.form.privacyPrefix}{' '}
-                  <button type="button" onClick={() => setModal('privacy')} className="link">{content.form.privacyLink}</button>
+                  <Link to="/adatvedelem" target="_blank" rel="noopener" className="link">{content.form.privacyLink}</Link>
                   {' '}{content.form.privacyMiddle}{' '}
-                  <button type="button" onClick={() => setModal('aszf')} className="link">{content.form.termsLink}</button>
+                  <Link to="/aszf" target="_blank" rel="noopener" className="link">{content.form.termsLink}</Link>
                   {content.form.privacySuffix}
                 </label>
               </div>
@@ -333,7 +331,6 @@ export const Contact = ({ content, showImage = true }) => {
         </div>
       </div>
 
-      {modal && <LegalModal type={modal} onClose={() => setModal(null)} />}
     </section>
   );
 };

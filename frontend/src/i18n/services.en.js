@@ -46,6 +46,29 @@ export const servicesEn = {
             titleAccent: "your business",
             subtitle: "Tell us how we can help and we will reply within 24 hours. The first consultation is free.",
         },
+        legal: {
+            contents: "Contents",
+            updated: "Last updated:",
+            huOnly: "This document is available in Hungarian only. The Hungarian version is legally binding.",
+            privacy: {
+                meta: {
+                    title: "Privacy policy | AuraCode",
+                    description: "What personal data AuraCode processes, why and on what legal basis, for how long, who the processors are and what your rights are. Cookies and analytics.",
+                },
+                crumb: "Privacy",
+                titleStart: "Privacy",
+                titleAccent: "policy",
+            },
+            terms: {
+                meta: {
+                    title: "Terms and conditions | AuraCode",
+                    description: "Terms of AuraCode's services: ordering, prices and payment, deadlines, copyright, warranty, liability and termination of the contract.",
+                },
+                crumb: "T&C",
+                titleStart: "Terms and",
+                titleAccent: "conditions",
+            },
+        },
         faqPage: {
             crumb: "FAQ",
             pick: "Which service is your question about?",

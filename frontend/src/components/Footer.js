@@ -1,12 +1,9 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AuraCodeLockup } from './AuraCodeLogo';
-import { LegalModal } from './LegalModal';
 import { openConsentSettings } from '../consent/consent';
 
 export const Footer = ({ content }) => {
   const currentYear = new Date().getFullYear();
-  const [modal, setModal] = useState(null);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -70,20 +67,18 @@ export const Footer = ({ content }) => {
           </p>
 
           <div className="flex gap-6 text-sm text-fg-3">
-            <button onClick={() => setModal('privacy')} className="hover:text-link transition-colors">
+            <Link to="/adatvedelem" className="hover:text-link transition-colors" data-testid="footer-privacy">
               {content.privacy}
-            </button>
-            <button onClick={() => setModal('aszf')} className="hover:text-link transition-colors">
+            </Link>
+            <Link to="/aszf" className="hover:text-link transition-colors" data-testid="footer-terms">
               {content.terms}
-            </button>
+            </Link>
             <button onClick={openConsentSettings} className="hover:text-link transition-colors" data-testid="footer-cookie-settings">
               {content.cookieSettings}
             </button>
           </div>
         </div>
       </div>
-
-      {modal && <LegalModal type={modal} onClose={() => setModal(null)} />}
     </footer>
   );
 };

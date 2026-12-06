@@ -9,6 +9,7 @@ import { SERVICE_SLUGS } from "./i18n/services";
 import { HomePage } from "./pages/HomePage";
 import { ServicePage } from "./pages/ServicePage";
 import { ContactPage, FaqPage, NotFoundPage } from "./pages/OtherPages";
+import { LegalPage } from "./pages/LegalPage";
 import { ConsentBanner } from "./components/ConsentBanner";
 
 // Template previews are large and rarely visited: load them on demand.
@@ -80,6 +81,8 @@ function App() {
               <Route path="/kapcsolat" element={<ContactPage />} />
               <Route path="/gyik" element={<FaqPage />} />
               <Route path="/faq" element={<Navigate to="/gyik" replace />} />
+              <Route path="/adatvedelem" element={<LegalPage kind="privacy" />} />
+              <Route path="/aszf" element={<LegalPage kind="terms" />} />
               {Object.entries(PREVIEWS).map(([id, Preview]) => (
                 <Route
                   key={id}

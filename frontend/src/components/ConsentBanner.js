@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { useLang } from '../i18n/LangContext';
 import { getConsent, onOpenConsentSettings, setConsent } from '../consent/consent';
-import { LegalModal } from './LegalModal';
 
 const focusRing = 'focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
 
@@ -52,7 +51,6 @@ export const ConsentBanner = () => {
   const [open, setOpen] = useState(() => !getConsent());
   const [view, setView] = useState('main');
   const [analytics, setAnalytics] = useState(false);
-  const [legal, setLegal] = useState(false);
   const [decided, setDecided] = useState(() => Boolean(getConsent()));
   const dialogRef = useRef(null);
   const focusOnOpen = useRef(false);
@@ -97,7 +95,7 @@ export const ConsentBanner = () => {
   return (
     <div className="theme-light" data-no-prerender="">
       <AnimatePresence>
-        {open && !legal && (
+        {open && (
           <motion.div
             ref={dialogRef}
             role="dialog"
@@ -125,9 +123,9 @@ export const ConsentBanner = () => {
               <>
                 <p id="consent-text" className="mt-2 text-sm leading-relaxed text-fg-2">
                   {t.text}{' '}
-                  <button type="button" onClick={() => setLegal(true)} className={`rounded font-medium text-fg underline underline-offset-2 hover:text-hot ${focusRing}`}>
+                  <Link to="/adatvedelem" className={`rounded font-medium text-fg underline underline-offset-2 hover:text-hot ${focusRing}`}>
                     {t.privacy}
-                  </button>
+                  </Link>
                 </p>
                 <div className="mt-5 grid grid-cols-2 gap-3">
                   <button type="button" onClick={() => decide(true)} className={`btn-primary w-full !px-4 ${focusRing}`} data-testid="consent-accept">
@@ -183,7 +181,6 @@ export const ConsentBanner = () => {
           </motion.div>
         )}
       </AnimatePresence>
-      {legal && <LegalModal type="privacy" onClose={() => setLegal(false)} />}
     </div>
   );
 };
