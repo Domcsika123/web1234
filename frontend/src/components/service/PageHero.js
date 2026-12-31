@@ -54,7 +54,7 @@ const usePointerParallax = () => {
 
 /* Text-free floating UI fragments (desktop only) */
 const FloatCard = ({ className, delay = 0, children }) => (
-  <div className={`ambient-float absolute hidden rounded-2xl border border-fg/10 bg-fg/[0.06] p-3 shadow-[0_20px_40px_-24px_rgb(0_0_0/0.6)] backdrop-blur-sm lg:block ${className}`} style={{ animationDelay: `${delay}s` }}>
+  <div className={`ambient-float absolute hidden rounded-2xl border border-fg/10 bg-fg/[0.08] p-3 shadow-[0_20px_40px_-24px_rgb(0_0_0/0.6)] lg:block ${className}`} style={{ animationDelay: `${delay}s` }}>
     {children}
   </div>
 );

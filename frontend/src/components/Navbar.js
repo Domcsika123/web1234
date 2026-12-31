@@ -85,20 +85,22 @@ const useActiveSection = (ids, enabled) => {
       setActive(null);
       return undefined;
     }
-    const onScroll = () => {
-      const probe = window.innerHeight * 0.35;
-      let current = null;
-      ids.forEach((id) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= probe && rect.bottom > probe) current = id;
-      });
-      setActive(current);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    // A section is current while it crosses a line 35% down the viewport.
+    // IntersectionObserver instead of a scroll listener: no layout reads
+    // on the scroll path, so scrolling never waits for a forced reflow.
+    const inLine = new Set();
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => (e.isIntersecting ? inLine.add(e.target.id) : inLine.delete(e.target.id)));
+        setActive(ids.find((id) => inLine.has(id)) ?? null);
+      },
+      { rootMargin: '-35% 0px -65% 0px' }
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
   }, [ids, enabled]);
   return active;
 };
@@ -261,10 +263,19 @@ export const Navbar = () => {
   const desktopOtherLinks = otherLinks;
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 40);
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    // "Scrolled" = a 40px sentinel at the top of the page has left the
+    // viewport. Reading window.scrollY in a scroll listener forced a full
+    // layout on every scroll event (the main cause of the jank).
+    const sentinel = document.createElement('div');
+    sentinel.setAttribute('aria-hidden', 'true');
+    sentinel.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:41px;pointer-events:none;visibility:hidden';
+    document.body.prepend(sentinel);
+    const io = new IntersectionObserver(([e]) => setIsScrolled(!e.isIntersecting));
+    io.observe(sentinel);
+    return () => {
+      io.disconnect();
+      sentinel.remove();
+    };
   }, []);
 
   useEffect(() => {
@@ -375,7 +386,7 @@ export const Navbar = () => {
         <div
           className={`mx-auto flex items-center justify-between rounded-2xl border transition-[max-width,height,padding,background-color,border-color,box-shadow] duration-500 ${
             isScrolled
-              ? 'max-w-6xl h-16 px-4 lg:px-5 border-line bg-primary-dark/95 backdrop-blur-xl shadow-lg shadow-primary-dark/20'
+              ? 'max-w-6xl h-16 px-4 lg:px-5 border-line bg-primary-dark/[0.97] shadow-lg shadow-primary-dark/20'
               : 'max-w-7xl h-20 px-2 lg:px-4 xl:px-8 border-transparent bg-transparent'
           }`}
         >
@@ -419,7 +430,7 @@ export const Navbar = () => {
 
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden relative z-[60] flex h-11 w-11 flex-col items-center justify-center gap-[5px] rounded-xl border border-line bg-primary-dark/90 text-fg backdrop-blur"
+            className="lg:hidden relative z-[60] flex h-11 w-11 flex-col items-center justify-center gap-[5px] rounded-xl border border-line bg-primary-dark/95 text-fg"
             aria-label={content.menuLabel}
             aria-expanded={isMobileMenuOpen}
             data-testid="mobile-menu-toggle"

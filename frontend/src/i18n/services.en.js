@@ -100,9 +100,10 @@ export const servicesEn = {
         "weboldal-keszites": {
             name: "Website creation",
             short: "Websites and webshops that bring customers",
+            promo: { badge: "20% off", oldPrice: "149 990 HUF", insteadLabel: "instead of", price: "from 119 990 HUF", bonus: "+ free booking system (0\u00a0HUF instead of 39\u00a0990\u00a0HUF)" },
             bullets: [
                 "Free demo page within 24 hours",
-                "Landing from 149 990 HUF, webshop from 249 990 HUF",
+                "Landing from 119 990 HUF, webshop from 199 990 HUF",
                 "1–4 week turnaround, 30-day guarantee",
             ],
             meta: {
@@ -194,7 +195,7 @@ export const servicesEn = {
                 tag: "05 // PRICES",
                 headlineStart: "Fixed prices,",
                 headlineAccent: "no hidden costs",
-                subtitle: "Landing page from 149 990 HUF, webshop from 249 990 HUF. We are VAT-exempt, so these are final prices with no VAT added.",
+                subtitle: "Landing page from 119 990 HUF, webshop from 199 990 HUF. We are VAT-exempt, so these are final prices with no VAT added.",
             },
             faq: {
                 tag: "06 // FAQ",
@@ -208,7 +209,7 @@ export const servicesEn = {
                     },
                     {
                         question: "How much does a website cost?",
-                        answer: "A landing page starts at 149 990 HUF, a multi-page business website at 199 990 HUF and a webshop at 249 990 HUF. We are VAT-exempt, so these are final prices with no VAT.",
+                        answer: "A landing page starts at 119 990 HUF, a multi-page business website at 159 990 HUF and a webshop at 199 990 HUF. We are VAT-exempt, so these are final prices with no VAT.",
                     },
                     {
                         question: "What is the free demo page?",

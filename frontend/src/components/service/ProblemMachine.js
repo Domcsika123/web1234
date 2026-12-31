@@ -551,7 +551,7 @@ export const ProblemMachine = ({ items }) => {
   return (
     <div ref={wrapRef} className="relative mt-10 lg:mt-16 lg:grid lg:grid-cols-[1fr_1.15fr] lg:gap-14" data-testid="problem-machine">
       {/* Device: sticky band on mobile, sticky column on desktop */}
-      <div className="sticky top-[76px] z-20 -mx-6 flex justify-center bg-canvas/90 px-6 py-3 backdrop-blur-md lg:top-0 lg:col-start-2 lg:row-start-1 lg:mx-0 lg:h-screen lg:items-center lg:self-start lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+      <div className="sticky top-[76px] z-20 -mx-6 flex justify-center bg-canvas/[0.97] px-6 py-3 lg:top-0 lg:col-start-2 lg:row-start-1 lg:mx-0 lg:h-screen lg:items-center lg:self-start lg:bg-transparent lg:p-0">
         {small ? (
           <Phone>
             <Screens active={active} progresses={progresses} laptop={false} />

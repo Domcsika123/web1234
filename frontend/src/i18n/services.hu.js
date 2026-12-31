@@ -101,13 +101,14 @@ export const servicesHu = {
         "weboldal-keszites": {
             name: "Weboldal készítés",
             short: "Weboldal és webshop, ami ügyfelet hoz",
+            promo: { badge: "-20% kedvezmény", oldPrice: "149 990 Ft", insteadLabel: "helyett", price: "119 990 Ft-tól", bonus: "+ ingyenes foglalási rendszer (39\u00a0990\u00a0Ft helyett 0 Ft)" },
             bullets: [
                 "Ingyenes demó oldal 24 órán belül",
-                "Landing 149 990 Ft-tól, webshop 249 990 Ft-tól",
+                "Landing 119 990 Ft-tól, webshop 199 990 Ft-tól",
                 "1–4 hét átfutás, 30 nap garancia",
             ],
             meta: {
-                title: "Weboldal készítés kkv-knak 149 990 Ft-tól | AuraCode",
+                title: "Weboldal készítés kkv-knak 119 990 Ft-tól | AuraCode",
                 description: "Weboldal és webshop készítés kkv-knak: ingyenes demó oldal 24 órán belül, 1–4 hét átfutás, fix ár és 30 nap garancia. Kérj ajánlatot!",
             },
             hero: {
@@ -195,7 +196,7 @@ export const servicesHu = {
                 tag: "05 // ÁRAK",
                 headlineStart: "Fix árak,",
                 headlineAccent: "rejtett költségek nélkül",
-                subtitle: "Landing oldal 149 990 Ft-tól, webshop 249 990 Ft-tól. Alanyi adómentesek vagyunk, ezért ezek végleges árak, ÁFA nincs rajtuk.",
+                subtitle: "Landing oldal 119 990 Ft-tól, webshop 199 990 Ft-tól. Alanyi adómentesek vagyunk, ezért ezek végleges árak, ÁFA nincs rajtuk.",
             },
             faq: {
                 tag: "06 // GYIK",
@@ -209,7 +210,7 @@ export const servicesHu = {
                     },
                     {
                         question: "Mennyibe kerül egy weboldal?",
-                        answer: "Landing oldal 149 990 Ft-tól, többoldalas céges weboldal 199 990 Ft-tól, webshop 249 990 Ft-tól. Alanyi adómentesek vagyunk, így ezek végleges árak, ÁFA nincs.",
+                        answer: "Landing oldal 119 990 Ft-tól, többoldalas céges weboldal 159 990 Ft-tól, webshop 199 990 Ft-tól. Alanyi adómentesek vagyunk, így ezek végleges árak, ÁFA nincs.",
                     },
                     {
                         question: "Mi az az ingyenes demó oldal?",

@@ -313,7 +313,7 @@ export const CustomQuote = ({ slug, content }) => {
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
             </header>
-            <div className="rounded-[22px] border border-fg/10 bg-fg/[0.05] p-6 backdrop-blur-sm lg:p-7">
+            <div className="rounded-[22px] border border-fg/10 bg-fg/[0.07] p-6 lg:p-7">
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-fg-3">{ui.factorsLabel}</p>
               <ul className="mt-5 flex flex-col gap-3.5">
                 {content.factors.map((factor, i) => (

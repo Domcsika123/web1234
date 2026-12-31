@@ -30,7 +30,9 @@ const ScrollManager = () => {
   const { pathname, hash, key } = useLocation();
   useEffect(() => {
     if (!hash) {
-      window.scrollTo(0, 0);
+      // 'instant': html has scroll-behavior:smooth, which would otherwise
+      // animate the new page up from the old scroll position (a visible jump)
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       return undefined;
     }
     const frame = requestAnimationFrame(() => {

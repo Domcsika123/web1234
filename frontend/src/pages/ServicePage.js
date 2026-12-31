@@ -20,7 +20,7 @@ import { breadcrumbSchema, faqSchema, serviceSchema } from '../seo/schema';
 import { SiteLayout, renumberTag } from './SiteLayout';
 
 // Only the website service has public fixed prices (HUF, VAT-exempt final prices)
-const LOW_PRICE = { 'weboldal-keszites': 149990 };
+const LOW_PRICE = { 'weboldal-keszites': 119990 };
 
 // The industry templates (and their live previews) belong to the website service
 const WITH_TEMPLATES = ['weboldal-keszites'];

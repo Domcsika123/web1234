@@ -32,7 +32,7 @@ const TemplateCard = ({ template, index, mobile = false, onPreview, isExpanding,
                     loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent" />
-                <span className="absolute left-3 top-3 rounded-full border border-line bg-canvas/50 px-2.5 py-1 font-mono text-[10px] text-fg/80 backdrop-blur">
+                <span className="absolute left-3 top-3 rounded-full border border-line bg-canvas/85 px-2.5 py-1 font-mono text-[10px] text-fg/80">
                     {String(index + 1).padStart(2, '0')}
                 </span>
                 {!mobile && (

@@ -40,6 +40,18 @@ export const ServiceShowcase = ({ slugs = SERVICE_SLUGS, inView, className = '' 
               <h3 className="mt-3.5 text-center text-xl font-bold text-fg transition-colors [transition-duration:250ms] ease-out group-hover:text-accent lg:text-2xl">
                 {item.name}
               </h3>
+              {item.promo && (
+                <div className="mt-3 flex flex-col items-center gap-1.5 text-center" data-testid={`service-promo-${slug}`}>
+                  <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary">
+                    {item.promo.badge}
+                  </span>
+                  <p className="whitespace-nowrap text-sm font-bold uppercase text-fg">
+                    <s className="font-semibold text-fg-3 decoration-accent decoration-2">{item.promo.oldPrice}</s>{' '}
+                    {item.promo.insteadLabel} <span className="text-accent">{item.promo.price}</span>
+                  </p>
+                  <p className="text-xs font-bold uppercase tracking-wide text-fg-2">{item.promo.bonus}</p>
+                </div>
+              )}
             </Link>
           </motion.li>
         );

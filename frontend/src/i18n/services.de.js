@@ -100,13 +100,14 @@ export const servicesDe = {
         "weboldal-keszites": {
             name: "Webdesign",
             short: "Websites und Webshops, die Kunden bringen",
+            promo: { badge: "20% Rabatt", oldPrice: "149 990 HUF", insteadLabel: "statt", price: "ab 119 990 HUF", bonus: "+ kostenloses Buchungssystem (0\u00a0HUF statt 39\u00a0990\u00a0HUF)" },
             bullets: [
                 "Kostenlose Demo-Seite in 24 Stunden",
-                "Landingpage ab 149 990 HUF, Webshop ab 249 990 HUF",
+                "Landingpage ab 119 990 HUF, Webshop ab 199 990 HUF",
                 "1–4 Wochen Umsetzung, 30 Tage Garantie",
             ],
             meta: {
-                title: "Webdesign für KMU ab 149 990 HUF | AuraCode",
+                title: "Webdesign für KMU ab 119 990 HUF | AuraCode",
                 description: "Websites und Webshops für KMU: kostenlose Demo-Seite in 24 Stunden, 1–4 Wochen Umsetzung, Festpreis und 30 Tage Garantie.",
             },
             hero: {
@@ -194,7 +195,7 @@ export const servicesDe = {
                 tag: "05 // PREISE",
                 headlineStart: "Festpreise,",
                 headlineAccent: "ohne versteckte Kosten",
-                subtitle: "Landingpage ab 149 990 HUF, Webshop ab 249 990 HUF. Wir sind umsatzsteuerbefreit, daher sind das Endpreise ohne Mehrwertsteuer.",
+                subtitle: "Landingpage ab 119 990 HUF, Webshop ab 199 990 HUF. Wir sind umsatzsteuerbefreit, daher sind das Endpreise ohne Mehrwertsteuer.",
             },
             faq: {
                 tag: "06 // FAQ",
@@ -208,7 +209,7 @@ export const servicesDe = {
                     },
                     {
                         question: "Was kostet eine Website?",
-                        answer: "Eine Landingpage gibt es ab 149 990 HUF, eine mehrseitige Firmenwebsite ab 199 990 HUF und einen Webshop ab 249 990 HUF. Wir sind umsatzsteuerbefreit, das sind also Endpreise ohne Mehrwertsteuer.",
+                        answer: "Eine Landingpage gibt es ab 119 990 HUF, eine mehrseitige Firmenwebsite ab 159 990 HUF und einen Webshop ab 199 990 HUF. Wir sind umsatzsteuerbefreit, das sind also Endpreise ohne Mehrwertsteuer.",
                     },
                     {
                         question: "Was ist die kostenlose Demo-Seite?",
