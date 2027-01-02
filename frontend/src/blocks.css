@@ -218,13 +218,20 @@
 }
 
 
-/* Phones: the cropped hero clip fades out on every side (radial), so no edge
-   or dark patch shows; desktop keeps the linear feather above. */
+/* Phones: the phone clip is framed edge to edge (cards and rings reach its sides),
+   so it is shown a bit smaller than the screen width and only its outermost
+   strip feathers out: the whole scene stays on screen. */
 @media (max-width: 1023px) {
   .hero-video {
-    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
-    mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
-    -webkit-mask-composite: source-over;
-    mask-composite: add;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .hero-video > picture,
+  .hero-video > video {
+    transform: scale(0.88);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
+    mask-composite: intersect;
   }
 }
