@@ -713,3 +713,5 @@ form .two{column-gap:16px}
   .ft .b{margin-top:64px}
 }
 @media (min-width:821px){.au>.w{width:100%}}
+@media (min-width:821px){.pv.flat{background-size:100% auto;background-position:50% calc(100% + 5vw)}}
+@media (max-width:820px){.pv.flat{background-size:auto 48%;background-position:16% calc(100% + 10px)}}
